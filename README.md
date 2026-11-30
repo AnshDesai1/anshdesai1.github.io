@@ -1,6 +1,7 @@
 # Ansh Desai's academic website
 
-A small, dependency-free academic website for https://anshdesai1.github.io/.
+A private, dependency-free academic website project. GitHub Pages is unpublished
+and automatic deployment is disabled. Commits save files without publishing them.
 
 The site includes Home, About, News, and Publications; links to Google Scholar,
 LinkedIn, GitHub, and email; a CV PDF that opens in a new tab; and original
@@ -23,20 +24,29 @@ There are no packages to install. The generator writes the four HTML pages into
 
 ## Preview locally
 
-Serve `dist/` with any static HTTP server, for example:
+Generate the pages and serve `dist/` on your own computer:
 
 ```sh
-python -m http.server 8000 --directory dist
+node generate.mjs
+python -m http.server 8000 --bind 127.0.0.1 --directory dist
 ```
 
-Visit http://localhost:8000/.
+Visit http://127.0.0.1:8000/. Press Ctrl+C in the terminal to stop the preview.
 
-## GitHub Pages
+An owner-only hosted preview is also available at
+https://ansh-desai-waves.docilemanatee4.chatgpt.site. Sign in with the ChatGPT
+account that owns the site. GitHub changes do not automatically update this
+separate preview; it must be refreshed explicitly.
 
-Use a public repository named `anshdesai1.github.io` owned by `AnshDesai1`.
-In the repository's Settings > Pages, select **GitHub Actions** as the source.
-The included `.github/workflows/pages.yml` builds the HTML and deploys `dist/`
-on pushes to `main`. No secrets or external services are needed.
+## Deployment is disabled
+
+The repository is private and the public GitHub Pages site is unpublished.
+The deployment template is preserved as `.github/workflows/pages.yml.disabled`,
+which GitHub Actions does not run. Pushing to `main` will not publish the site.
+
+To publish later, deliberately restore the filename to `pages.yml`, enable
+GitHub Pages with GitHub Actions as the source, and use a repository visibility
+and GitHub plan that support Pages. Until then, use the private preview above.
 
 ## Add a publication (in your browser)
 
@@ -44,9 +54,9 @@ on pushes to `main`. No secrets or external services are needed.
 2. Find `export const publications = [` and add a new object at the start of
    the array, keeping a comma after the object. Copy the example below and
    replace its values.
-3. Click **Commit changes** to save to `main`. The Pages workflow regenerates
-   and publishes the site automatically. Check the repository's **Actions** tab
-   for the deployment result.
+3. Click **Commit changes** to save to `main`. This saves the source without
+   publishing. Pull the changes locally and run `node generate.mjs` to preview
+   them, or ask for the owner-only hosted preview to be refreshed.
 
 ```js
 {
@@ -98,9 +108,10 @@ files**, upload a PDF named `cv_anshdesai.pdf`, and commit the replacement. The
 existing CV button will continue to open it in a new tab.
 
 When using a local checkout, run `node generate.mjs` after content or template
-changes, preview the result, then commit and push. When editing directly on
-GitHub, the workflow runs the generator for you. Avoid editing generated HTML
-in `dist/` because the next build will replace it.
+changes, preview the result, then commit and push. Edits made directly on GitHub
+save the source; they do not regenerate or publish the pages while deployment
+is disabled. Avoid editing generated HTML in `dist/` because the next build
+will replace it.
 
 The site's content was adapted from the supplied CV. No analytics or tracking
 are included.
