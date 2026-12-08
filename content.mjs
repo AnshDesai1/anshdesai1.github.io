@@ -39,6 +39,12 @@ export const publications = [
     href: 'https://doi.org/10.1016/j.cam.2026.118353',
   },
   {
+    title: 'A Jump-Modified Wasserstein Gradient Flow for Maximum Mean Discrepancy with Energy Kernels',
+    authors: 'Ansh Desai, Jason Liu, Srujan Roplekar, and Matthew Rosenzweig',
+    venue: 'arXiv:2610.29007 (2026)',
+    href: 'https://arxiv.org/abs/2610.29007',
+  },
+  {
     title: 'Born approximation guided neural networks for inverse scattering',
     authors: 'Jonathan Ma, Ansh Desai, Timo Lähivaara, and Peter Monk',
     venue: 'arXiv:2610.32764 (2026)',
@@ -49,12 +55,6 @@ export const publications = [
     authors: 'Ansh Desai, Jonathan Ma, Timo Lähivaara, and Peter Monk',
     venue: 'SIAM Journal on Imaging Sciences 19 (2026), 302–326',
     href: 'https://doi.org/10.1137/25M174499X',
-  },
-  {
-    title: 'A Jump-Modified Wasserstein Gradient Flow for Maximum Mean Discrepancy with Energy Kernels',
-    authors: 'Ansh Desai, Jason Liu, Srujan Roplekar, and Matthew Rosenzweig',
-    venue: 'arXiv:2610.29007 (2026)',
-    href: 'https://arxiv.org/abs/2610.29007',
   },
 ];
 
