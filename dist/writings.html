@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Mathematics lecture notes and writings by Ansh Desai.">
+  <meta name="theme-color" content="#fbfaf6">
+  <title>Writings — Ansh Desai</title>
+  <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./assets/style.css?v=78e8c3fb79bb">
+  <script>try { if (localStorage.getItem('ansh-theme') === 'dark') document.documentElement.dataset.theme = 'dark'; } catch {}</script>
+  <script src="./assets/waves.js?v=c8414ecc60e8" defer></script>
+  <script src="./assets/main.js?v=d461e0bfc812" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <canvas id="wave-canvas" aria-hidden="true"></canvas>
+  <div class="sheet">
+    <div class="wave-header">
+      <canvas id="wave-strip" aria-hidden="true"></canvas>
+      <button type="button" id="wave-motion" hidden>Pause waves</button>
+    </div>
+    <div class="reading-column">
+      <header>
+        <div class="page-heading">
+          <h1>Writings</h1>
+          <nav class="page-nav" aria-label="Site navigation"><a href="./index.html">Home</a>
+            <a href="./writings.html" aria-current="page">Writings</a></nav>
+        </div>
+      </header>
+      <main id="main">
+        <section aria-labelledby="lecture-notes">
+          <h2 id="lecture-notes">Lecture Notes</h2>
+          <p>I’ve written up lecture notes in LaTeX for several of my classes. If you spot a mistake, please <a href="mailto:ansh@uchicago.edu">let me know</a>.</p>
+          <h3>UChicago</h3>
+        <ul class="course-notes">
+          <li>
+            <a class="note-title" href="./notes/waves.pdf">Linear and Nonlinear Wave Equations</a>
+            <div class="course-details">MATH 37906 · Prof. Carlos Kenig · Fall 2026</div>
+          </li>
+          <li>
+            <a class="note-title" href="./notes/functional.pdf">Graduate Analysis II</a> <em class="draft">(under construction)</em>
+            <div class="course-details">MATH 31300 · Prof. Luis Silvestre · Winter 2026</div>
+          </li>
+        </ul>
+        </section>
+        <section aria-labelledby="blog">
+          <h2 id="blog">Blog</h2>
+          <p><em>Coming soon</em></p>
+        </section>
+      </main>
+      <footer id="art-controls" hidden>
+        <button type="button" id="regenerate">Regenerate</button>
+        <button type="button" id="theme-toggle">Switch theme</button>
+        <span class="sr-only" id="art-status" role="status"></span>
+      </footer>
+    </div>
+  </div>
+</body>
+</html>

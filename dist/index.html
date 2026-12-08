@@ -7,19 +7,26 @@
   <meta name="theme-color" content="#fbfaf6">
   <title>Ansh Desai</title>
   <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="./assets/style.css">
+  <link rel="stylesheet" href="./assets/style.css?v=78e8c3fb79bb">
   <script>try { if (localStorage.getItem('ansh-theme') === 'dark') document.documentElement.dataset.theme = 'dark'; } catch {}</script>
-  <script src="./assets/waves.js" defer></script>
-  <script src="./assets/main.js" defer></script>
+  <script src="./assets/waves.js?v=c8414ecc60e8" defer></script>
+  <script src="./assets/main.js?v=d461e0bfc812" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
   <canvas id="wave-canvas" aria-hidden="true"></canvas>
   <div class="sheet">
-    <canvas id="wave-strip" aria-hidden="true"></canvas>
+    <div class="wave-header">
+      <canvas id="wave-strip" aria-hidden="true"></canvas>
+      <button type="button" id="wave-motion" hidden>Pause waves</button>
+    </div>
     <div class="reading-column">
       <header>
-        <h1>Ansh Desai</h1>
+        <div class="page-heading">
+          <h1>Ansh Desai</h1>
+          <nav class="page-nav" aria-label="Site navigation"><a href="./index.html" aria-current="page">Home</a>
+            <a href="./writings.html">Writings</a></nav>
+        </div>
         <nav aria-label="Contact and profiles"><ul class="profile-links">
           <li><a href="mailto:ansh@uchicago.edu">Email</a></li>
           <li><a href="https://scholar.google.com/citations?user=xFwnuZIAAAAJ&amp;hl=en">Google Scholar</a></li>
@@ -30,14 +37,14 @@
       </header>
       <main id="main">
         <div class="bio">
-          <p>I’m a final-year undergraduate studying applied mathematics at the University of Chicago. I currently work with <a href="https://stat.uchicago.edu/people/profile/guillaume-bal/">Guillaume Bal</a> on wave propagation in random media and with <a href="https://www.udel.edu/faculty-staff/experts/peter-monk/">Peter Monk</a> on finite element methods and inverse problems.</p>
-          <p>In summer 2026, I worked with <a href="https://www.cmu.edu/math/people/faculty/rosenzweig.html">Matthew Rosenzweig</a> through <a href="https://www.cmu.edu/math/undergrad/suami/2026/index.html">Carnegie Mellon’s SUAMI REU</a>. In summer 2025, I was a research intern in <a href="https://www.cms.caltech.edu/people/anima">Anima Anandkumar</a>’s <a href="https://tensorlab.cms.caltech.edu/users/anima/">AI + Science Lab</a> at Caltech. In summer 2024, I worked with <a href="https://umdearborn.edu/people-um-dearborn/aditya-viswanathan">Aditya Viswanathan</a> at the <a href="https://sites.google.com/a/umich.edu/math-reu/reu-2024">University of Michigan–Dearborn REU in Mathematical Analysis and Applications</a>.</p>
+          <p>I’m a final-year undergraduate studying applied mathematics at the University of Chicago. I currently work with <a href="https://www.stat.uchicago.edu/~guillaumebal/">Guillaume Bal</a> on wave propagation in random media and with <a href="https://sites.udel.edu/monk/">Peter Monk</a> on finite element methods and inverse problems.</p>
+          <p>In summer 2026, I worked with <a href="https://matthewrosenzweigwork-max.github.io/">Matthew Rosenzweig</a> through <a href="https://www.cmu.edu/math/undergrad/suami/2026/index.html">Carnegie Mellon’s SUAMI REU</a>. In summer 2025, I was a research intern in <a href="https://tensorlab.cms.caltech.edu/users/anima/">Anima Anandkumar’s AI+Science Lab</a> at Caltech. In summer 2024, I worked with <a href="https://www-personal.umd.umich.edu/~adityavv/">Aditya Viswanathan</a> at the <a href="https://sites.google.com/a/umich.edu/math-reu/reu-2024">University of Michigan–Dearborn REU in Mathematical Analysis and Applications</a>.</p>
         </div>
         <section aria-labelledby="news">
           <h2 id="news">News</h2>
           <ul class="news">
-            <li><span class="date">Dec 2026</span><span>Our <a href="https://doi.org/10.1016/j.cam.2026.118353">paper on second-harmonic generation</a> was just published in the <em>Journal of Computational and Applied Mathematics</em>.</span></li>
             <li><span class="date">Jan 2027</span><span>I’ll attend the <a href="https://icerm.brown.edu/program/topical_workshop/tw-27-mam">ICERM workshop on Mathematical Analysis and Modeling of Maxwell’s Equations in Complex Media</a> in Providence, January 4–8.</span></li>
+            <li><span class="date">Dec 2026</span><span>Our <a href="https://doi.org/10.1016/j.cam.2026.118353">paper on second-harmonic generation</a> was just published in the <em>Journal of Computational and Applied Mathematics</em>.</span></li>
           </ul>
         </section>
         <section aria-labelledby="publications">

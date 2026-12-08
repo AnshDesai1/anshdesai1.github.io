@@ -56,6 +56,20 @@ body {
   background: var(--ground);
   border-bottom: 1px solid var(--rule);
 }
+.wave-header { position: relative; }
+#wave-motion {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  font-size: .875rem;
+  line-height: 1.2;
+  padding: 4px 8px;
+  border: 1px solid var(--rule);
+  background: var(--paper);
+  color: var(--ink);
+  text-decoration: none;
+}
+#wave-motion:hover { text-decoration: underline; }
 .reading-column {
   max-width: 788px;
   padding: 31px clamp(21px, 5vw, 44px) 24px;
@@ -64,6 +78,15 @@ body {
 h1, h2 { line-height: 1.15; letter-spacing: -.035em; }
 h1 { margin: 0 0 9px; font-size: 1.8rem; }
 h2 { margin: 0 0 16px; font-size: 1.5rem; }
+.page-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 9px; }
+.page-heading h1 { margin: 0; }
+.page-nav { display: flex; gap: 16px; }
+.page-nav a[aria-current="page"] { font-weight: 700; color: var(--ink); text-decoration: none; }
+h3 { margin: 20px 0 10px; font-size: 1.125rem; }
+.course-notes { list-style: none; margin: 0; padding: 0; }
+.course-notes li + li { margin-top: 12px; }
+.note-title { font-weight: 700; }
+.course-details, .draft { color: var(--muted); font-size: 1rem; }
 a, button {
   color: var(--link);
   text-decoration: underline;
@@ -101,6 +124,6 @@ button { font: inherit; padding: 4px 0; border: 0; background: transparent; curs
 @media print {
   body, .sheet { color: #000; background: #fff; }
   .sheet { box-shadow: none; margin: 0 auto; }
-  #wave-canvas, #wave-strip, footer { display: none; }
+  #wave-canvas, .wave-header, .page-nav, footer { display: none; }
   .papers li { break-inside: avoid; }
 }

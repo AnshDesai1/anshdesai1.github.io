@@ -9,19 +9,19 @@ export const profile = {
     { label: 'CV', href: './assets/cv_anshdesai.pdf' },
   ],
   bio: [
-    `I’m a final-year undergraduate studying applied mathematics at the University of Chicago. I currently work with <a href="https://stat.uchicago.edu/people/profile/guillaume-bal/">Guillaume Bal</a> on wave propagation in random media and with <a href="https://www.udel.edu/faculty-staff/experts/peter-monk/">Peter Monk</a> on finite element methods and inverse problems.`,
-    `In summer 2026, I worked with <a href="https://www.cmu.edu/math/people/faculty/rosenzweig.html">Matthew Rosenzweig</a> through <a href="https://www.cmu.edu/math/undergrad/suami/2026/index.html">Carnegie Mellon’s SUAMI REU</a>. In summer 2025, I was a research intern in <a href="https://www.cms.caltech.edu/people/anima">Anima Anandkumar</a>’s <a href="https://tensorlab.cms.caltech.edu/users/anima/">AI + Science Lab</a> at Caltech. In summer 2024, I worked with <a href="https://umdearborn.edu/people-um-dearborn/aditya-viswanathan">Aditya Viswanathan</a> at the <a href="https://sites.google.com/a/umich.edu/math-reu/reu-2024">University of Michigan–Dearborn REU in Mathematical Analysis and Applications</a>.`,
+    `I’m a final-year undergraduate studying applied mathematics at the University of Chicago. I currently work with <a href="https://www.stat.uchicago.edu/~guillaumebal/">Guillaume Bal</a> on wave propagation in random media and with <a href="https://sites.udel.edu/monk/">Peter Monk</a> on finite element methods and inverse problems.`,
+    `In summer 2026, I worked with <a href="https://matthewrosenzweigwork-max.github.io/">Matthew Rosenzweig</a> through <a href="https://www.cmu.edu/math/undergrad/suami/2026/index.html">Carnegie Mellon’s SUAMI REU</a>. In summer 2025, I was a research intern in <a href="https://tensorlab.cms.caltech.edu/users/anima/">Anima Anandkumar’s AI+Science Lab</a> at Caltech. In summer 2024, I worked with <a href="https://www-personal.umd.umich.edu/~adityavv/">Aditya Viswanathan</a> at the <a href="https://sites.google.com/a/umich.edu/math-reu/reu-2024">University of Michigan–Dearborn REU in Mathematical Analysis and Applications</a>.`,
   ],
 };
 
 export const news = [
   {
-    date: 'Dec 2026',
-    text: `Our <a href="https://doi.org/10.1016/j.cam.2026.118353">paper on second-harmonic generation</a> was just published in the <em>Journal of Computational and Applied Mathematics</em>.`,
-  },
-  {
     date: 'Jan 2027',
     text: `I’ll attend the <a href="https://icerm.brown.edu/program/topical_workshop/tw-27-mam">ICERM workshop on Mathematical Analysis and Modeling of Maxwell’s Equations in Complex Media</a> in Providence, January 4–8.`,
+  },
+  {
+    date: 'Dec 2026',
+    text: `Our <a href="https://doi.org/10.1016/j.cam.2026.118353">paper on second-harmonic generation</a> was just published in the <em>Journal of Computational and Applied Mathematics</em>.`,
   },
 ];
 
@@ -55,5 +55,81 @@ export const publications = [
     authors: 'Ansh Desai, Jason Liu, Srujan Roplekar, and Matthew Rosenzweig',
     venue: 'arXiv:2610.29007 (2026)',
     href: 'https://arxiv.org/abs/2610.29007',
+  },
+];
+
+export const lectureNotes = [
+  {
+    school: 'UChicago',
+    courses: [
+      {
+        title: 'Linear and Nonlinear Wave Equations',
+        code: 'MATH 37906',
+        instructor: 'Carlos Kenig',
+        term: 'Fall 2026',
+        pdf: 'waves.pdf',
+      },
+      {
+        title: 'Spectral and Scattering Theory',
+        code: 'CAAM 31215',
+        instructor: 'Guillaume Bal',
+        term: 'Spring 2026',
+        pdf: null,
+      },
+      {
+        title: 'Statistical Optimal Transport',
+        code: 'STAT 41561',
+        instructor: 'Promit Ghosal',
+        term: 'Spring 2026',
+        pdf: null,
+      },
+      {
+        title: 'Seminar in Matrix Analysis',
+        code: 'STAT 40960',
+        instructor: 'Lek-Heng Lim',
+        term: 'Spring 2026',
+        pdf: null,
+      },
+      {
+        title: 'Fast Algorithms',
+        code: 'CAAM 31190',
+        instructor: 'Jeremy Hoskins',
+        term: 'Winter 2026',
+        pdf: null,
+      },
+      {
+        title: 'Integral Equation Methods for PDEs',
+        code: 'CAAM 31110',
+        instructor: 'Tristan Goodwill',
+        term: 'Winter 2026',
+        pdf: null,
+      },
+      {
+        title: 'Graduate Analysis II',
+        code: 'MATH 31300',
+        instructor: 'Luis Silvestre',
+        term: 'Winter 2026',
+        pdf: 'functional.pdf',
+        underConstruction: true,
+      },
+      {
+        title: 'Graduate Analysis I',
+        code: 'MATH 31200',
+        instructor: 'Yu Deng',
+        term: 'Fall 2026',
+        pdf: null,
+      },
+      {
+        title: 'Linear and Semilinear Schrödinger Evolutions I',
+        code: 'MATH 37904',
+        instructor: 'Carlos Kenig',
+        term: 'Fall 2026',
+        pdf: null,
+      },
+    ],
+  },
+  {
+    school: 'UDelaware',
+    courses: [],
   },
 ];

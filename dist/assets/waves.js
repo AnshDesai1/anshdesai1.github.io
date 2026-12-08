@@ -1,165 +1,239 @@
-/* An oblique false-color portrait of propagating electromagnetic wave packets. */
+/* A pixel-art field map of a pulsed point radiator. */
 (() => {
   'use strict';
 
-  const backdrop = document.getElementById('wave-canvas');
-  const strip = document.getElementById('wave-strip');
-  if (!backdrop && !strip) return;
+  const views = ['wave-canvas', 'wave-strip'].map(id => {
+    const canvas = document.getElementById(id);
+    const context = canvas && canvas.getContext('2d', {alpha: false});
+    return context ? {canvas, context, strip: id === 'wave-strip'} : null;
+  }).filter(Boolean);
+  if (!views.length) return;
 
-  // Each diverging ramp maps the signed electric field to a limited set of inks.
-  // The two halves of a cycle have distinct hues, like false-color field plots.
-  const palettes = [
+  // Each family has a ground, a negative field, a positive field and a hot crest.
+  const inks = [
     {
-      light: ['114e72', '197c9a', '4bb5c0', '9ed4ce', 'e5e7dc', 'd6c9df', 'bb8dba', 'dc817a', 'f1ad6e', 'fbe5a7'],
-      dark:  ['d6fffd', '50e7ed', '169bce', '304985', '181731', '52367b', 'ae418b', 'f26a9b', 'ffa76b', 'fff2af'],
-    },
-    {
-      light: ['393d82', '466bb0', '78abcd', 'bcdcd5', 'e9e9da', 'e1ccbf', 'd48c94', 'ba6398', 'e18e83', 'ffe2aa'],
-      dark:  ['defcf4', '75ffe0', '32aed0', '28538b', '131c36', '493287', '804fd3', 'f36dc1', 'ff9a93', 'ffedb2'],
-    },
-    {
-      light: ['214c73', '2b838d', '78b7a3', 'c6d8b6', 'e9e9df', 'd2cbe3', 'a28ec9', '796dc0', 'bb7daf', 'fbb494'],
-      dark:  ['f4f7c1', '8ff9cf', '1eb6b5', '165680', '111935', '353278', '6552be', 'bd6ae9', 'fc86b4', 'ffdcbd'],
+      light: ['e8e6dd', '246787', '6585be', 'f4b265', 'fff0b4'],
+      dark:  ['131831', '195ab7', '27c5d0', 'e86ec2', 'fff0a9'],
+    }, {
+      light: ['e5e8df', '317d84', '9777b7', 'ec9479', 'ffe3a2'],
+      dark:  ['111d31', '3559ac', '6ce1c2', 'd673e1', 'ffdfb2'],
+    }, {
+      light: ['e8e5df', '525a9b', '439fa9', 'eaa079', 'fff0b2'],
+      dark:  ['18172e', '4543a6', '46cedf', 'ff80ae', 'ffdf91'],
     },
   ];
+  const bayer = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
+  const phaseCount = 512;
+  const phaseMask = phaseCount - 1;
+  const levels = 32;
+  const frameTime = 1000 / 12;
+  const tau = Math.PI * 2;
+  const range = (low, high) => low + Math.random() * (high - low);
+  const unit = value => Math.max(0, Math.min(1, value));
+  const rgb = hex => [0, 2, 4].map(index => parseInt(hex.slice(index, index + 2), 16));
+  const mix = (a, b, weight) => a.map((v, i) => Math.round(v + (b[i] - v) * weight));
 
-  const bayer = [
-     0,  8,  2, 10,
-    12,  4, 14,  6,
-     3, 11,  1,  9,
-    15,  7, 13,  5,
-  ];
-  const clamp = (n, min, max) => Math.min(max, Math.max(min, n));
-  const between = (lo, hi) => lo + Math.random() * (hi - lo);
-  const color = hex => [0, 2, 4].map(i => parseInt(hex.slice(i, i + 2), 16));
+  // Pack via the platform's actual byte order once per table entry.
+  const bytes = new Uint8Array(4);
+  const word = new Uint32Array(bytes.buffer);
+  function packed(channels) {
+    bytes.set(channels);
+    bytes[3] = 255;
+    return word[0];
+  }
 
-  // Sample several overlapping paraxial Gaussian beams. Their envelopes travel
-  // along different directions, each waist diffracts, and the curved phase
-  // fronts and Gouy shift follow the propagation distance from that waist.
-  function packet(x, y, angle, amplitude) {
-    const waist = between(0.22, 0.49);
-    const k = between(23, 36);
+  function makeScene() {
     return {
-      x, y, amplitude, k, waist,
-      cosine: Math.cos(angle),
-      sine: Math.sin(angle),
-      rayleigh: k * waist * waist / 2,
-      phase: between(0, 2 * Math.PI),
-      length: between(1.45, 2.80),
+      family: inks[Math.floor(Math.random() * inks.length)],
+      reversed: Math.random() < 0.5,
+      originX: range(0.09, 0.22),
+      originY: range(0.32, 0.74),
+      aim: range(-0.4, 0.4),
+      shear: range(-0.32, 0.32),
+      aspect: range(1.22, 1.8),
+      aperture: range(0.5, 1.0),
+      wavesAcross: range(8.8, 13),
+      wavesPerPacket: Math.floor(range(3, 6)),
+      offset: Math.random() * phaseCount,
+      speed: range(0.30, 0.47),
     };
   }
 
-  function newScene() {
-    const angle = between(-1.3, 1.3);
-    const mainY = between(-0.29, 0.29);
-    const crossing = (Math.random() < 0.5 ? 1 : -1) * between(0.38, 1.22);
-    return {
-      palette: palettes[Math.floor(Math.random() * palettes.length)],
-      tilt: between(-0.28, 0.28),
-      relief: between(0.14, 0.21),
-      packets: [
-        packet(between(-0.8, -0.2), mainY, angle, 0.87),
-        packet(between(0.24, 0.86), -mainY, angle + crossing, 0.84),
-        packet(between(-0.48, 0.48), between(-0.7, 0.7), angle - crossing, between(0.27, 0.47)),
-      ],
-    };
-  }
+  let scene = makeScene();
+  let table;
+  let isDark;
+  let elapsed = 0;
+  let paused = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let timer = null;
+  let lastTick = 0;
 
-  function electricField(x, y, packets) {
-    let field = 0;
-    for (const beam of packets) {
-      const dx = x - beam.x;
-      const dy = y - beam.y;
-      const along = dx * beam.cosine + dy * beam.sine;
-      const across = -dx * beam.sine + dy * beam.cosine;
-      const spread = 1 + (along / beam.rayleigh) ** 2;
-      const envelope = Math.exp(-(across ** 2) / (beam.waist ** 2 * spread)
-                                - (along / beam.length) ** 2);
-      const curvature = along / (along * along + beam.rayleigh ** 2);
-      const phase = beam.k * (along + 0.5 * across * across * curvature)
-                  - 0.5 * Math.atan(along / beam.rayleigh) + beam.phase;
-      field += beam.amplitude * envelope * Math.cos(phase) / Math.sqrt(Math.sqrt(spread));
-    }
-    return field;
-  }
-
-  function draw(canvas, isStrip) {
-    const bounds = canvas.getBoundingClientRect();
-    if (bounds.width < 1 || bounds.height < 1) return;
-    // Draw directly into a low-resolution framebuffer. CSS scales the original
-    // square pixels, preserving hard breaks, limited shades, and ordered dither.
-    const cell = Math.max(isStrip ? 2 : 3, bounds.width / (isStrip ? 480 : 600));
-    const w = Math.max(1, Math.round(bounds.width / cell));
-    const h = Math.max(1, Math.round(bounds.height / cell));
-    canvas.style.imageRendering = 'pixelated';
-    canvas.width = w;
-    canvas.height = h;
-    const ctx = canvas.getContext('2d', {alpha: false});
-    if (!ctx) return;
-
-    const dark = document.documentElement.dataset.theme === 'dark';
-    const scale = scene.palette[dark ? 'dark' : 'light'].map(color);
-    const image = ctx.createImageData(w, h);
-    const pixels = image.data;
-    const heights = new Float32Array(w);
-    const lastY = new Int32Array(w);
-    const rise = Math.max(2, Math.min(w * 0.12, h * scene.relief));
-    const depth = isStrip ? Math.min(1.40, 3.6 * h / w) : Math.max(1.45, 3 * h / w);
-    const span = isStrip ? 2.8 : 3.35;
-    const pad = Math.ceil(rise * 2) + 3;
-    lastY.fill(-1);
-
-    // Paint a relief map back to front. Steep faces occlude the field behind
-    // them, so crest highlights, shaded troughs and interference nodes have depth.
-    for (let row = -pad; row <= h + pad; row++) {
-      const worldY = ((row + 0.5) / h - 0.5) * depth;
-      let previous = 0;
-      for (let col = 0; col < w; col++) {
-        const worldX = ((col + 0.5) / w - 0.5) * span + worldY * scene.tilt;
-        const field = electricField(worldX, worldY, scene.packets);
-        const height = Math.tanh(field * 1.3);
-        const slopeX = col ? (height - previous) * rise : 0;
-        const slopeY = (height - heights[col]) * rise;
-        heights[col] = previous = height;
-        const screenY = Math.min(h - 1, Math.round(row - height * rise));
-        if (screenY <= lastY[col]) continue;
-
-        const tone = clamp(4 + height * 5.3, 0, 9);
-        const diffuse = clamp((slopeX * -0.35 + slopeY * -0.65) /
-                          Math.sqrt(1 + slopeX * slopeX + slopeY * slopeY), -0.82, 0.82);
-        for (let y = lastY[col] + 1; y <= screenY; y++) {
-          const threshold = bayer[(col & 3) + 4 * (y & 3)] / 16;
-          const ink = scale[clamp(Math.floor(tone + (threshold - 0.5) * 0.45 + 0.5), 0, 9)];
-          const shade = Math.round((1 + diffuse * (dark ? 0.24 : 0.19)) * 14) / 14;
-          const i = 4 * (y * w + col);
-          pixels[i] = ink[0] * shade;
-          pixels[i + 1] = ink[1] * shade;
-          pixels[i + 2] = ink[2] * shade;
-          pixels[i + 3] = 255;
-        }
-        lastY[col] = screenY;
+  function makeTable() {
+    const colors = scene.family[isDark ? 'dark' : 'light'].map(rgb);
+    const [ground, trough, field, warm, crest] = colors;
+    const gridOffset = levels * phaseCount;
+    const data = new Uint32Array(gridOffset * 2);
+    for (let p = 0; p < phaseCount; p++) {
+      // A group of crests and its envelope travel together away from the source.
+      const group = p / phaseCount;
+      const cycle = (group * scene.wavesPerPacket) % 1;
+      const envelope = 0.32 + 0.68 * Math.sin(Math.PI * group) ** 2;
+      const ridge = Math.cos(tau * cycle);
+      const wake = (1 + Math.cos(tau * (cycle + 0.22))) * 0.5;
+      const signedColor = ridge > 0 ? mix(field, warm, unit((ridge - 0.34) * 1.7)) : trough;
+      const hotColor = mix(signedColor, crest, unit((ridge - 0.86) * 7) * envelope);
+      const shape = 0.05 + 0.95 * Math.pow(Math.abs(ridge), 1.8);
+      const contrast = envelope * shape * (0.75 + 0.25 * wake);
+      for (let l = 0; l < levels; l++) {
+        const strength = l / (levels - 1);
+        // Limited shade steps and screen-door transitions keep the sprite-era texture.
+        const shade = Math.round(unit(strength * contrast * 1.65) * 8) / 8;
+        const underprint = mix(ground, field, Math.round(strength * 5) / 33);
+        const value = mix(underprint, hotColor, shade);
+        // A fine keyline on the advancing rim separates neighboring wavefronts.
+        const rim = cycle > 0.075 && cycle < 0.105;
+        const ink = rim ? mix(value, trough, 0.43 * strength * envelope) : value;
+        const index = l * phaseCount + p;
+        data[index] = packed(ink);
+        data[gridOffset + index] = packed(mix(ink, trough, 0.17 * (1 - shade)));
       }
     }
-    ctx.putImageData(image, 0, 0);
+    return {data, source: [trough, field, warm, crest].map(packed)};
   }
 
-  let scene = newScene();
-  let frame = 0;
-  function redraw() {
-    if (backdrop) draw(backdrop, false);
-    if (strip) draw(strip, true);
+  function prepare(view) {
+    const rect = view.canvas.getBoundingClientRect();
+    if (!rect.width || !rect.height) {
+      view.image = null;
+      return;
+    }
+    const density = Math.max(view.strip ? 2 : 2.7, rect.width / (view.strip ? 470 : 630), rect.height / 400);
+    const w = Math.max(1, Math.round(rect.width / density));
+    const h = Math.max(1, Math.round(rect.height / density));
+    if (view.image && view.image.width === w && view.image.height === h && view.scene === scene) return;
+    view.canvas.width = w;
+    view.canvas.height = h;
+    view.canvas.style.imageRendering = 'pixelated';
+    view.image = view.context.createImageData(w, h);
+    view.pixels = new Uint32Array(view.image.data.buffer);
+    view.radii = new Uint16Array(w * h);
+    view.gains = new Uint16Array(w * h);
+    view.scene = scene;
+
+    // Both portraits use the same emitter, beam profile and oblique projection.
+    // The narrow strip looks along the radiation lobe at a closer vertical scale.
+    const ox = Math.round((scene.reversed ? 1 - scene.originX : scene.originX) * (w - 1));
+    const oy = Math.round(scene.originY * (h - 1));
+    view.source = {x: ox, y: oy};
+    const scaleY = scene.aspect * (view.strip ? 1.65 : 1);
+    const wavelength = Math.max(7, w / scene.wavesAcross);
+    const phaseScale = phaseCount / (wavelength * scene.wavesPerPacket);
+    const gridSize = Math.round(wavelength * 0.85);
+    const ax = Math.cos(scene.aim);
+    const ay = Math.sin(scene.aim);
+
+    for (let y = 0, i = 0; y < h; y++) {
+      for (let x = 0; x < w; x++, i++) {
+        const u = (scene.reversed ? -1 : 1) * (x - ox);
+        const v = (y - oy) * scaleY + scene.shear * u;
+        const radius = Math.sqrt(u * u + v * v);
+        const direction = (ax * u + ay * v) / Math.max(1, radius);
+        const main = Math.exp(-1.7 * (1 - direction) / scene.aperture);
+        const side = Math.exp(-((direction + 0.5) ** 2) / 0.045);
+        const spread = 1 / Math.sqrt(1 + radius / (w * 0.62));
+        const intensity = spread * (0.18 + 1.06 * main + 0.36 * side);
+        const grain = (bayer[(y % 4) * 4 + x % 4] - 7.5) / 9;
+        const level = Math.round(unit(intensity + grain * 0.04) * (levels - 1));
+        // Stationary range marks let the eye follow pulses moving across the plot.
+        const gx = Math.abs(x - ox) % gridSize;
+        const gy = Math.abs(y - oy) % gridSize;
+        const mark = (gx === 0 && (gy <= 1 || gy === gridSize - 1)) ||
+                     (gy === 0 && (gx <= 1 || gx === gridSize - 1));
+        view.gains[i] = ((mark ? levels : 0) + level) * phaseCount;
+        view.radii[i] = Math.round(radius * phaseScale) & phaseMask;
+      }
+    }
   }
+
+  const emitter = [
+    '    a    ',
+    '    a    ',
+    '   aba   ',
+    '  abcca  ',
+    'aabcdcbaa',
+    '  accba  ',
+    '   aba   ',
+    '    a    ',
+    '    a    ',
+  ];
+  function paint(view, shift) {
+    if (!view.image) return;
+    const {pixels, radii, gains, image, source} = view;
+    const colors = table.data;
+    for (let i = 0; i < pixels.length; i++) {
+      pixels[i] = colors[gains[i] + ((radii[i] - shift) & phaseMask)];
+    }
+    // A fixed, luminous pixel dipole gives the expanding fronts a visible origin.
+    for (let j = 0; j < emitter.length; j++) {
+      const y = source.y + j - 4;
+      if (y < 0 || y >= image.height) continue;
+      for (let k = 0; k < emitter[j].length; k++) {
+        const ink = emitter[j].charCodeAt(k) - 97;
+        const x = source.x + k - 4;
+        if (ink >= 0 && x >= 0 && x < image.width) pixels[y * image.width + x] = table.source[ink];
+      }
+    }
+    view.context.putImageData(image, 0, 0);
+  }
+
+  function render() {
+    const shift = Math.round(scene.offset + elapsed * scene.speed * phaseCount / scene.wavesPerPacket);
+    for (const view of views) paint(view, shift);
+  }
+
+  function redraw() {
+    const dark = document.documentElement.dataset.theme === 'dark';
+    if (!table || isDark !== dark) {
+      isDark = dark;
+      table = makeTable();
+    }
+    for (const view of views) prepare(view);
+    render();
+  }
+
   function regenerate() {
-    scene = newScene();
+    scene = makeScene();
+    elapsed = 0;
+    table = null;
     redraw();
   }
-  function scheduleDraw() {
-    cancelAnimationFrame(frame);
-    frame = requestAnimationFrame(redraw);
+
+  function tick() {
+    const now = performance.now();
+    elapsed += Math.min(0.25, (now - lastTick) / 1000);
+    lastTick = now;
+    render();
   }
 
-  window.WaveArt = {redraw, regenerate};
-  window.addEventListener('resize', scheduleDraw, {passive: true});
+  function updatePlayback() {
+    const running = !paused && !document.hidden;
+    if (running && timer === null) {
+      lastTick = performance.now();
+      timer = window.setInterval(tick, frameTime);
+    } else if (!running && timer !== null) {
+      window.clearInterval(timer);
+      timer = null;
+    }
+  }
+
+  function setPaused(value) {
+    paused = Boolean(value);
+    updatePlayback();
+  }
+
+  window.WaveArt = {regenerate, redraw, setPaused};
   window.addEventListener('themechange', redraw);
+  window.addEventListener('resize', redraw);
+  document.addEventListener('visibilitychange', updatePlayback);
   redraw();
+  updatePlayback();
 })();
