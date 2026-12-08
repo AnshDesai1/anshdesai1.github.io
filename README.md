@@ -1,117 +1,57 @@
-# Ansh Desai's academic website
+# Ansh Desai’s academic homepage
 
-A private, dependency-free academic website project. GitHub Pages is unpublished
-and automatic deployment is disabled. Commits save files without publishing them.
+This private repository contains my academic homepage. To view the current version, open `dist/index.html` on your computer. GitHub Pages is unpublished. The [earlier owner-only preview](https://ansh-desai-waves.docilemanatee4.chatgpt.site/) is a separate copy and requires the owner's ChatGPT sign-in.
 
-The site includes Home, About, News, and Publications; links to Google Scholar,
-LinkedIn, GitHub, and email; a CV PDF that opens in a new tab; and original
-procedural wave-scattering artwork with light/dark themes and regeneration.
-The portrait area is intentionally empty. The layout was inspired by
-https://mliuschi.github.io/, with original code and artwork.
+## Add a publication
 
-## Update content
-
-Edit `content.mjs`, then run this command from the project directory:
-
-```sh
-node generate.mjs
-```
-
-There are no packages to install. The generator writes the four HTML pages into
-`dist/`. Styles and interactions live in `dist/assets/`. Replace
-`dist/assets/cv_anshdesai.pdf` to update the CV. To add a photo later, replace the
-`portrait-placeholder` element in `generate.mjs` with an image and regenerate.
-
-## Preview locally
-
-Generate the pages and serve `dist/` on your own computer:
-
-```sh
-node generate.mjs
-python -m http.server 8000 --bind 127.0.0.1 --directory dist
-```
-
-Visit http://127.0.0.1:8000/. Press Ctrl+C in the terminal to stop the preview.
-
-An owner-only hosted preview is also available at
-https://ansh-desai-waves.docilemanatee4.chatgpt.site. Sign in with the ChatGPT
-account that owns the site. GitHub changes do not automatically update this
-separate preview; it must be refreshed explicitly.
-
-## Deployment is disabled
-
-The repository is private and the public GitHub Pages site is unpublished.
-The deployment template is preserved as `.github/workflows/pages.yml.disabled`,
-which GitHub Actions does not run. Pushing to `main` will not publish the site.
-
-To publish later, deliberately restore the filename to `pages.yml`, enable
-GitHub Pages with GitHub Actions as the source, and use a repository visibility
-and GitHub plan that support Pages. Until then, use the private preview above.
-
-## Add a publication (in your browser)
-
-1. Open `content.mjs` on GitHub and click the pencil icon.
-2. Find `export const publications = [` and add a new object at the start of
-   the array, keeping a comma after the object. Copy the example below and
-   replace its values.
-3. Click **Commit changes** to save to `main`. This saves the source without
-   publishing. Pull the changes locally and run `node generate.mjs` to preview
-   them, or ask for the owner-only hosted preview to be refreshed.
+Open [content.mjs](content.mjs) and add an entry to the `publications` array. Put it where you want it to appear on the page. List numbers follow the order of the entries.
 
 ```js
 {
-  year: 2027,
-  title: 'Title of the new paper',
-  authors: 'A. Desai, B. Collaborator',
-  venue: 'Journal or conference name',
-  detail: '2027',
-  url: 'https://doi.org/YOUR-DOI',
-  links: [
-    ['Paper', 'https://doi.org/YOUR-DOI'],
-    ['Code', 'https://github.com/OWNER/REPOSITORY'],
-  ],
+  title: 'Title of the paper',
+  authors: 'Ansh Desai and Collaborator Name',
+  venue: 'Journal name, volume (year), pages',
+  href: 'https://doi.org/YOUR-DOI',
 },
 ```
 
-Year headings are created automatically. Keep entries in your preferred order
-within each year. The first five publications appear on the homepage. Add
-`selected: false` to a publication to show it only on the full Publications page.
-If there is no public paper link yet, omit `url` and use `links: []`.
-Manuscripts in progress belong in the separate `ongoing` array.
+For a preprint, use the arXiv identifier and year for `venue` and the abstract page for `href`. Then rebuild and save the changes using the commands below.
 
-## Make other modifications
+## Make other changes
 
-| Change | Where to edit |
+| To change | Edit |
 | --- | --- |
-| Short bio and research interests | `bio` in `content.mjs` |
-| Name, role, affiliation, affiliation URL, email, profile links, CV path | `profile` in `content.mjs` |
-| Research experience | `experience` in `content.mjs` |
-| News | `news` in `content.mjs`; put the newest entry first |
-| Honors and scholarships | `honors` in `content.mjs` |
-| Longer About text, teaching, projects | `about()` in `generate.mjs` |
-| Colors, fonts, spacing, mobile layout | `dist/assets/style.css` |
-| Wave background | `dist/assets/waves.js` |
-| Theme controls | `dist/assets/main.js` |
-| Page structure and navigation | `generate.mjs` |
+| Name, email, profile links, or their order | `profile.name` and `profile.links` in [content.mjs](content.mjs). Use a `mailto:` link for email. |
+| Biography | `profile.bio` in [content.mjs](content.mjs). Each string is one paragraph. Use `<a href="…">linked text</a>` for advisors and programs. |
+| News | `news` in [content.mjs](content.mjs). Each entry has a `date` and a `text` string. The text can include links, and entries appear in the order listed. |
+| CV | Replace [dist/assets/cv_anshdesai.pdf](dist/assets/cv_anshdesai.pdf) with the new PDF, keeping the same filename. The CV link opens it in a new tab. |
+| Page structure | [generate.mjs](generate.mjs) |
+| Typography, spacing, or theme colors | [dist/assets/style.css](dist/assets/style.css) |
+| Wave artwork and palettes | [dist/assets/waves.js](dist/assets/waves.js) |
+| Regenerate and Switch theme buttons | [dist/assets/main.js](dist/assets/main.js) |
 
-For a news item, use `{year: 2027, date: 'Jan 2027', text: 'Your update.'},`.
-Optionally add `url` and `linkText`; `linkText` must exactly match the part of
-`text` that should become a link.
+## Rebuild and preview locally
 
-Profile edits update the sidebar on every page. Set `role` to your title or
-field of study; a ` / ` separator keeps the existing slash styling. Update
-`affiliation` and `affiliationUrl` together when changing institutions. The
-visible email is generated from `email` using `[at]` and `[dot]` formatting.
+From the repository root, run the generator with Node.js. It writes [dist/index.html](dist/index.html) and requires no package installation.
 
-To replace the CV, open `dist/assets/` on GitHub, select **Add file > Upload
-files**, upload a PDF named `cv_anshdesai.pdf`, and commit the replacement. The
-existing CV button will continue to open it in a new tab.
+```sh
+node generate.mjs
+```
 
-When using a local checkout, run `node generate.mjs` after content or template
-changes, preview the result, then commit and push. Edits made directly on GitHub
-save the source; they do not regenerate or publish the pages while deployment
-is disabled. Avoid editing generated HTML in `dist/` because the next build
-will replace it.
+Open `dist/index.html` in your browser. To preview over local HTTP, run the following command, open [the local homepage](http://127.0.0.1:8000/), and press Ctrl+C when finished.
 
-The site's content was adapted from the supplied CV. No analytics or tracking
-are included.
+```sh
+python -m http.server 8000 --bind 127.0.0.1 --directory dist
+```
+
+## Save to GitHub
+
+After previewing, commit the editable files and the rebuilt homepage together. Run these commands on the `main` branch, changing the commit message to describe your edit.
+
+```sh
+git add content.mjs generate.mjs dist
+git commit -m "Update academic homepage"
+git push origin main
+```
+
+If you edit the source in GitHub’s web editor, pull that commit into your local copy with `git pull --ff-only`, then rebuild, preview, and commit the generated homepage using the same steps. Pushing saves the revision in this private repository.

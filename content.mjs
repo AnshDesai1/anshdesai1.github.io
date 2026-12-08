@@ -1,58 +1,59 @@
-// Edit this file, then run `node generate.mjs` to update every page.
+// Edit the entries below, then run `node generate.mjs` to rebuild the homepage.
 export const profile = {
   name: 'Ansh Desai',
-  role: 'Undergraduate / Applied Mathematics',
-  affiliation: 'University of Chicago',
-  affiliationUrl: 'https://www.uchicago.edu/',
-  email: 'ansh@uchicago.edu',
-  scholar: 'https://scholar.google.com/citations?user=xFwnuZIAAAAJ&hl=en',
-  linkedin: 'https://www.linkedin.com/in/desaivansh/',
-  github: 'https://github.com/AnshDesai1',
-  cv: 'assets/cv_anshdesai.pdf',
+  links: [
+    { label: 'Email', href: 'mailto:ansh@uchicago.edu' },
+    { label: 'Google Scholar', href: 'https://scholar.google.com/citations?user=xFwnuZIAAAAJ&hl=en' },
+    { label: 'LinkedIn', href: 'https://www.linkedin.com/in/desaivansh/' },
+    { label: 'GitHub', href: 'https://github.com/AnshDesai1' },
+    { label: 'CV', href: './assets/cv_anshdesai.pdf' },
+  ],
+  bio: [
+    `I’m a final-year undergraduate studying applied mathematics at the University of Chicago. I currently work with <a href="https://stat.uchicago.edu/people/profile/guillaume-bal/">Guillaume Bal</a> on wave propagation in random media and with <a href="https://www.udel.edu/faculty-staff/experts/peter-monk/">Peter Monk</a> on finite element methods and inverse problems.`,
+    `In summer 2026, I worked with <a href="https://www.cmu.edu/math/people/faculty/rosenzweig.html">Matthew Rosenzweig</a> through <a href="https://www.cmu.edu/math/undergrad/suami/2026/index.html">Carnegie Mellon’s SUAMI REU</a>. In summer 2025, I was a research intern in <a href="https://www.cms.caltech.edu/people/anima">Anima Anandkumar</a>’s <a href="https://tensorlab.cms.caltech.edu/users/anima/">AI + Science Lab</a> at Caltech. In summer 2024, I worked with <a href="https://umdearborn.edu/people-um-dearborn/aditya-viswanathan">Aditya Viswanathan</a> at the <a href="https://sites.google.com/a/umich.edu/math-reu/reu-2024">University of Michigan–Dearborn REU in Mathematical Analysis and Applications</a>.`,
+  ],
 };
 
-export const bio = [
-  'I’m an undergraduate studying Applied Mathematics at the University of Chicago. I’m interested in partial differential equations, scientific machine learning, numerical analysis, and inverse problems, with a particular focus on waves and scattering.',
-  'I work with Professor Peter Monk at the University of Delaware on nonlinear wave scattering and inverse problems, and with Professor Guillaume Bal at UChicago on wave propagation in random media. Previously, I spent summers at Caltech with Professor Anima Anandkumar and at Carnegie Mellon with Professor Matthew Rosenzweig.',
+export const news = [
+  {
+    date: 'Dec 2026',
+    text: `Our <a href="https://doi.org/10.1016/j.cam.2026.118353">paper on second-harmonic generation</a> was just published in the <em>Journal of Computational and Applied Mathematics</em>.`,
+  },
+  {
+    date: 'Jan 2027',
+    text: `I’ll attend the <a href="https://icerm.brown.edu/program/topical_workshop/tw-27-mam">ICERM workshop on Mathematical Analysis and Modeling of Maxwell’s Equations in Complex Media</a> in Providence, January 4–8.`,
+  },
 ];
 
 export const publications = [
-  {year: 2026, title: 'A Neural Network-Enhanced Born Approximation for Inverse Scattering', authors: 'A. Desai, J. Ma, T. Lähivaara, P. Monk', venue: 'SIAM Journal on Imaging Sciences', detail: '2026', url: 'https://epubs.siam.org/doi/10.1137/25M174499X', links: [['Paper', 'https://epubs.siam.org/doi/10.1137/25M174499X']]},
-  {year: 2026, title: 'Analysis of a Conforming Finite Element Method for Second-Harmonic Generation Scattering', authors: 'A. Desai, P. Monk', venue: 'To appear in Journal of Computational and Applied Mathematics', detail: '2026', url: 'https://arxiv.org/abs/2608.14300', links: [['arXiv', 'https://arxiv.org/abs/2608.14300']]},
-  {year: 2026, title: 'A Jump-Modified Wasserstein Gradient Flow for Maximum Mean Discrepancy with Energy Kernels', authors: 'A. Desai, J. Liu, S. Roplekar, M. Rosenzweig', venue: 'Preprint', detail: '2026', url: 'https://arxiv.org/abs/2610.29007', links: [['arXiv', 'https://arxiv.org/abs/2610.29007']]},
-  {year: 2026, title: 'Neural Network Enhancement of the Born Approximation', authors: 'J. Ma, A. Desai, T. Lähivaara, P. Monk', venue: 'Preprint · Invited chapter in preparation for Further Adventures in Contemporary Electromagnetic Theory', detail: 'Springer, 2027', url: 'https://arxiv.org/abs/2610.32764', links: [['arXiv', 'https://arxiv.org/abs/2610.32764']]},
-  {year: 2025, title: 'Learning Dissipative Subgrid Physics in Relativistic Hydrodynamics with Neural Operators', authors: 'A. Desai, V. Duruisseaux, C. Wang, H. Wang, E. Most, A. Anandkumar', venue: 'Machine Learning and the Physical Sciences Workshop, NeurIPS', detail: '2025', links: []},
-];
-
-export const ongoing = [
-  {year: 2026, title: 'Analysis of a Finite Element Method for Maxwell’s Equations with Second-Harmonic Generation', authors: 'A. Desai, P. Monk', venue: 'Manuscript in progress', detail: '2026', links: []},
-  {year: 2026, title: 'A Two-Wave Uniqueness Theorem for Sound-Soft Inverse Scattering', authors: 'A. Desai, J. Ma, P. Monk', venue: 'Manuscript in progress', detail: '2026', links: []},
-];
-
-export const news = [
-  {year: 2026, date: '2026', text: 'Our paper “A Neural Network-Enhanced Born Approximation for Inverse Scattering” was published in SIAM Journal on Imaging Sciences.', url: 'https://epubs.siam.org/doi/10.1137/25M174499X', linkText: 'A Neural Network-Enhanced Born Approximation for Inverse Scattering'},
-  {year: 2026, date: 'Oct 2026', text: 'New preprint: “A Jump-Modified Wasserstein Gradient Flow for Maximum Mean Discrepancy with Energy Kernels.”', url: 'https://arxiv.org/abs/2610.29007', linkText: 'A Jump-Modified Wasserstein Gradient Flow for Maximum Mean Discrepancy with Energy Kernels'},
-  {year: 2026, date: 'Aug 2026', text: 'Completed the SUAMI REU at Carnegie Mellon University, working with Professor Matthew Rosenzweig on Wasserstein gradient flows and sampling.'},
-  {year: 2026, date: 'Jan 2026', text: 'Started working with Professor Guillaume Bal at UChicago on wave propagation in random media.'},
-  {year: 2025, date: '2025', text: 'Our work on neural operators for dissipative subgrid physics was accepted to the Machine Learning and the Physical Sciences Workshop at NeurIPS.'},
-  {year: 2025, date: 'Sep 2025', text: 'Completed a SURF research project at Caltech with Professor Anima Anandkumar on relativistic hydrodynamics and neural operators.'},
-  {year: 2025, date: '2025', text: 'Transferred from the University of Delaware to the University of Chicago to study Applied Mathematics.'},
-  {year: 2024, date: 'Summer 2024', text: 'Participated in the REU in Mathematical Analysis and Applications at the University of Michigan-Dearborn with Professor Aditya Viswanathan.'},
-];
-
-export const honors = [
-  ['2023–2027', 'Delaware Higher Education Office Scholarships'],
-  ['2023–2027', 'John B. Lynch Scholarship'],
-  ['2023–2027', 'Siemens Foundation Scholarship'],
-  ['2023–2025', 'New Castle County Scholarship'],
-  ['2023–2025', 'Trustees Scholarship, University of Delaware'],
-  ['2023–2024', 'Delaware Community Foundation Scholarships'],
-];
-
-export const experience = [
-  ['Jan 2026–present', 'University of Chicago', 'Undergraduate Researcher · Professor Guillaume Bal', 'Wave propagation in random media, Gaussian beam approximations, and error estimates for transmitted fields.'],
-  ['Mar 2024–present', 'University of Delaware', 'Undergraduate Researcher · Professor Peter Monk', 'Finite element analysis for second-harmonic generation and neural network corrections to the Born approximation for inverse scattering.'],
-  ['May–Aug 2026', 'Carnegie Mellon University', 'SUAMI REU · Professor Matthew Rosenzweig', 'Jump-modified Wasserstein gradient flows for sampling, well-posedness, convergence, and particle-to-continuum error estimates.'],
-  ['May–Sep 2025', 'California Institute of Technology', 'SURF · Professor Anima Anandkumar', 'Neural operators for dissipative subgrid stresses in relativistic hydrodynamics, integrated into an IMEX finite-volume solver.'],
-  ['May–Aug 2024', 'University of Michigan-Dearborn', 'REU · Professor Aditya Viswanathan', 'Gaussian blur recovery using edge-detection kernels, with exponential convergence guarantees.'],
+  {
+    title: 'Analysis of a Nédélec Finite Element Method for Maxwell’s Equations with Second-Harmonic Generation',
+    authors: 'Ansh Desai and Peter Monk',
+    venue: 'arXiv:2612.06595 (2026)',
+    href: 'https://arxiv.org/abs/2612.06595',
+  },
+  {
+    title: 'Analysis of a Conforming Finite Element Method for Second-Harmonic Generation Scattering',
+    authors: 'Ansh Desai and Peter Monk',
+    venue: 'Journal of Computational and Applied Mathematics 496 (2027), 118353',
+    href: 'https://doi.org/10.1016/j.cam.2026.118353',
+  },
+  {
+    title: 'Born approximation guided neural networks for inverse scattering',
+    authors: 'Jonathan Ma, Ansh Desai, Timo Lähivaara, and Peter Monk',
+    venue: 'arXiv:2610.32764 (2026)',
+    href: 'https://arxiv.org/abs/2610.32764',
+  },
+  {
+    title: 'A Neural Network–Enhanced Born Approximation for Inverse Scattering',
+    authors: 'Ansh Desai, Jonathan Ma, Timo Lähivaara, and Peter Monk',
+    venue: 'SIAM Journal on Imaging Sciences 19 (2026), 302–326',
+    href: 'https://doi.org/10.1137/25M174499X',
+  },
+  {
+    title: 'A Jump-Modified Wasserstein Gradient Flow for Maximum Mean Discrepancy with Energy Kernels',
+    authors: 'Ansh Desai, Jason Liu, Srujan Roplekar, and Matthew Rosenzweig',
+    venue: 'arXiv:2610.29007 (2026)',
+    href: 'https://arxiv.org/abs/2610.29007',
+  },
 ];

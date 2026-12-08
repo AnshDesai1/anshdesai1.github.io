@@ -1,19 +1,27 @@
 (() => {
   const root = document.documentElement;
   const toggle = document.getElementById('theme-toggle');
-  const updateLabel = () => {
-    toggle.setAttribute('aria-label', `Switch to ${root.dataset.theme === 'dark' ? 'light' : 'dark'} theme`);
-    document.querySelector('meta[name="theme-color"]').content = root.dataset.theme === 'dark' ? '#141f25' : '#f4f1e9';
-  };
-  updateLabel();
+  const status = document.getElementById('art-status');
+
+  function reflectTheme() {
+    const dark = root.dataset.theme === 'dark';
+    toggle.setAttribute('aria-pressed', String(dark));
+    document.querySelector('meta[name="theme-color"]').content = dark ? '#151823' : '#fbfaf6';
+  }
+
   toggle.addEventListener('click', () => {
     root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
     try { localStorage.setItem('ansh-theme', root.dataset.theme); } catch {}
-    updateLabel();
+    reflectTheme();
     window.dispatchEvent(new Event('themechange'));
+    status.textContent = root.dataset.theme === 'dark' ? 'Dark theme selected.' : 'Light theme selected.';
   });
+
   document.getElementById('regenerate').addEventListener('click', () => {
-    window.WaveArt?.regenerate();
-    document.getElementById('art-status').textContent = 'Generated a new wave-scattering pattern.';
+    window.WaveArt.regenerate();
+    status.textContent = 'Generated a new wave field.';
   });
+
+  reflectTheme();
+  document.getElementById('art-controls').hidden = false;
 })();
