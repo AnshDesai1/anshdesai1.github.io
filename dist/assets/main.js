@@ -15,7 +15,7 @@
 
   function reflectTheme() {
     const dark = root.dataset.theme === 'dark';
-    toggle.setAttribute('aria-pressed', String(dark));
+    toggle.textContent = dark ? 'Light mode' : 'Dark mode';
     document.querySelector('meta[name="theme-color"]').content = dark ? '#151823' : '#fbfaf6';
   }
 

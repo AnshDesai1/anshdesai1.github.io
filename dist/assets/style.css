@@ -108,7 +108,9 @@ section { margin-top: 28px; }
 .paper-title { font-weight: 700; }
 .authors, .venue { font-size: 1rem; line-height: 1.4; }
 .venue { font-style: italic; }
-footer { display: flex; gap: 22px; margin-top: 26px; padding-top: 12px; border-top: 1px solid var(--rule); }
+footer { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 22px; margin-top: 26px; padding-top: 12px; border-top: 1px solid var(--rule); }
+#art-controls:not([hidden]) { display: flex; gap: 22px; }
+footer small { font-size: .9375rem; color: var(--muted); }
 button { font: inherit; padding: 4px 0; border: 0; background: transparent; cursor: pointer; }
 [hidden] { display: none; }
 .skip, .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }

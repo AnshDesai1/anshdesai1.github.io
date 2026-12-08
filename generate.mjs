@@ -83,10 +83,13 @@ function layout({ title, description, active, body }) {
       </header>
       <main id="main">${body}
       </main>
-      <footer id="art-controls" hidden>
-        <button type="button" id="regenerate">Regenerate</button>
-        <button type="button" id="theme-toggle">Switch theme</button>
-        <span class="sr-only" id="art-status" role="status"></span>
+      <footer>
+        <div id="art-controls" hidden>
+          <button type="button" id="regenerate">Regenerate</button>
+          <button type="button" id="theme-toggle">Dark mode</button>
+          <span class="sr-only" id="art-status" role="status"></span>
+        </div>
+        <small>© 2026 ${escapeHtml(profile.name)}</small>
       </footer>
     </div>
   </div>
