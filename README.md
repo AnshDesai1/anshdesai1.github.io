@@ -1,6 +1,6 @@
 # Ansh Desai’s academic homepage
 
-This private repository contains my [academic homepage](dist/index.html) and [Writings page](dist/writings.html). To view the current version, open `dist/index.html` on your computer. GitHub Pages is unpublished. The [earlier owner-only preview](https://ansh-desai-waves.docilemanatee4.chatgpt.site/) is a separate copy and requires the owner's ChatGPT sign-in.
+Visit my [academic homepage](https://anshdesai1.github.io/) and [Writings page](https://anshdesai1.github.io/writings.html). GitHub Actions builds the site from `main` and publishes the contents of `dist/` to GitHub Pages.
 
 ## Add a publication
 
@@ -72,4 +72,4 @@ git commit -m "Update academic homepage"
 git push origin main
 ```
 
-If you edit the source in GitHub’s web editor, pull that commit into your local copy with `git pull --ff-only`, then rebuild, preview, and commit the generated pages using the same steps. Pushing saves the revision in this private repository.
+Edits committed to `main` in GitHub’s web editor also trigger a build and deployment. Check progress in [Actions](https://github.com/AnshDesai1/anshdesai1.github.io/actions/workflows/pages.yml). To bring those edits into your local copy, run `git pull --ff-only` and then `node generate.mjs`.
