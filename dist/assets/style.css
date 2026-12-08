@@ -80,10 +80,10 @@ h1 { margin: 0 0 9px; font-size: 1.8rem; }
 h2 { margin: 0 0 16px; font-size: 1.5rem; }
 .page-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 9px; }
 .page-heading h1 { margin: 0; }
-.page-nav { display: flex; gap: 16px; }
+.page-nav, .profile-links { display: flex; column-gap: 19px; }
 .page-nav a[aria-current="page"] { font-weight: 700; color: var(--ink); text-decoration: none; }
 h3 { margin: 20px 0 10px; font-size: 1.125rem; }
-.course-notes { list-style: none; margin: 0; padding: 0; }
+.course-notes { list-style: none; margin: 0 0 12px; padding: 0; }
 .course-notes li + li { margin-top: 12px; }
 .note-title { font-weight: 700; }
 .course-details, .draft { color: var(--muted); font-size: 1rem; }
@@ -96,7 +96,7 @@ a, button {
 a:hover, button:hover { color: var(--ink); }
 :focus-visible { outline: 2px solid var(--link); outline-offset: 3px; }
 .profile-links, .news, .papers { padding: 0; margin: 0; list-style: none; }
-.profile-links { display: flex; flex-wrap: wrap; column-gap: 19px; row-gap: 3px; }
+.profile-links { flex-wrap: wrap; row-gap: 3px; }
 .profile-links li { display: inline; }
 .bio { margin-top: 23px; }
 p { margin: 0 0 12px; }
@@ -118,7 +118,7 @@ button { font: inherit; padding: 4px 0; border: 0; background: transparent; curs
   .reading-column { padding-top: 24px; }
 }
 @media (max-width: 420px) {
-  .profile-links { column-gap: 14px; }
+  .page-nav, .profile-links { column-gap: 14px; }
   .news li { grid-template-columns: 8ch 1fr; gap: 6px; }
 }
 @media print {
