@@ -76,7 +76,8 @@ function layout({ title, description, active, body }) {
           <h1>${escapeHtml(title)}</h1>
           <nav class="page-nav" aria-label="Site navigation">${nav}</nav>
         </div>${active === 'Home' ? `
-        <nav aria-label="Contact and profiles"><ul class="profile-links">
+        <p>${escapeHtml(profile.email.replace('@', ' [at] ').replaceAll('.', ' [dot] '))}</p>
+        <nav aria-label="Profiles and CV"><ul class="profile-links">
           ${profile.links.map(profileLink).join('\n          ')}
         </ul></nav>` : ''}
       </header>
@@ -111,11 +112,10 @@ const home = `
           </ol>
         </section>`;
 
-const email = profile.links.find(link => link.href.startsWith('mailto:')).href;
 const writings = `
         <section aria-labelledby="lecture-notes">
           <h2 id="lecture-notes">Lecture Notes</h2>
-          <p>I’ve written up lecture notes in LaTeX for several of my classes. If you spot a mistake, please <a href="${escapeHtml(email)}">let me know</a>.</p>
+          <p>I’ve written up lecture notes in LaTeX for several of my classes. If you spot a mistake, please <a href="mailto:${escapeHtml(profile.email)}">let me know</a>.</p>
           ${lectureNotes.map(notesBySchool).join('')}
           <p><em>More coming soon</em></p>
         </section>

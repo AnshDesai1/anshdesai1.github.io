@@ -39,7 +39,7 @@ The `pdf` field takes just the filename. Use `pdf: null` while the notes are una
 
 | To change | Edit |
 | --- | --- |
-| Name, email, profile links, or their order | `profile.name` and `profile.links` in [content.mjs](content.mjs). Use a `mailto:` link for email. |
+| Name, email, profile links, or their order | Edit `profile.name`, `profile.email`, or `profile.links` in [content.mjs](content.mjs). Enter the email address normally. The homepage formats it with [at] and [dot]. |
 | Biography | `profile.bio` in [content.mjs](content.mjs). Each string is one paragraph. Use `<a href="…">linked text</a>` for advisors and programs. |
 | News | `news` in [content.mjs](content.mjs). Each entry has a `date` and a `text` string. The text can include links, and entries appear in the order listed. |
 | CV | Replace [dist/assets/cv_anshdesai.pdf](dist/assets/cv_anshdesai.pdf) with the new PDF, keeping the same filename. The CV link opens it in a new tab. |

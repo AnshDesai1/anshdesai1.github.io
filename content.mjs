@@ -1,8 +1,8 @@
 // Edit the entries below, then run `node generate.mjs` to rebuild the homepage.
 export const profile = {
   name: 'Ansh Desai',
+  email: 'ansh@uchicago.edu',
   links: [
-    { label: 'Email', href: 'mailto:ansh@uchicago.edu' },
     { label: 'Google Scholar', href: 'https://scholar.google.com/citations?user=xFwnuZIAAAAJ&hl=en' },
     { label: 'LinkedIn', href: 'https://www.linkedin.com/in/desaivansh/' },
     { label: 'GitHub', href: 'https://github.com/AnshDesai1' },
