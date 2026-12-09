@@ -135,7 +135,7 @@ for (const { courses } of lectureNotes) {
 }
 await writeFile('dist/index.html', layout({
   title: profile.name, active: 'Home', body: home,
-  description: 'Ansh Desai studies applied mathematics at the University of Chicago. Biography, research papers, and CV.',
+  description: profile.name,
 }));
 await writeFile('dist/writings.html', layout({
   title: 'Writings', active: 'Writings', body: writings,
