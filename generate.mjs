@@ -1,6 +1,19 @@
+import { spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { access, mkdir, readFile, writeFile } from 'node:fs/promises';
 import { profile, news, publications, lectureNotes } from './content.mjs';
+
+// Count site inputs only, so documentation edits and rebuilds keep the same date.
+const siteFiles = ['content.mjs', 'generate.mjs', 'dist/assets', 'dist/notes'];
+function git(...args) {
+  return spawnSync('git', [...args, '--', ...siteFiles], { encoding: 'utf8' }).stdout?.trim();
+}
+const committed = git('log', '-1', '--format=%cI');
+// Uncommitted previews and source archives have no commit for the new build.
+const updated = committed && !git('status', '--porcelain') ? new Date(committed) : new Date();
+const timeZone = 'America/Chicago';
+const isoDate = updated.toLocaleDateString('en-CA', { timeZone, dateStyle: 'short' });
+const dateLabel = updated.toLocaleDateString('en-US', { timeZone, dateStyle: 'long' });
 
 const assets = {};
 for (const name of ['style.css', 'main.js', 'prism.js']) {
@@ -82,6 +95,7 @@ function layout({ title, description, active, body }) {
       <footer>
         <button type="button" id="theme-toggle" hidden>Dark mode</button>
         <span class="sr-only" id="theme-status" role="status"></span>
+        <small class="updated">Last updated <time datetime="${isoDate}">${dateLabel}</time></small>
         <small>© 2026 ${escapeHtml(profile.name)}</small>
       </footer>
     </div>

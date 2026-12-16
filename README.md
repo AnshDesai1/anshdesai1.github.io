@@ -44,6 +44,7 @@ The `pdf` field takes just the filename. Use `pdf: null` while the notes are una
 | News | `news` in [content.mjs](content.mjs). Each entry has a `date` and a `text` string. The text can include links, and entries appear in the order listed. |
 | CV | Replace [dist/assets/cv_anshdesai.pdf](dist/assets/cv_anshdesai.pdf) with the new PDF, keeping the same filename. The CV link opens it in a new tab. |
 | Page structure | [generate.mjs](generate.mjs) |
+| Last updated | Both footers use the latest commit date for `content.mjs`, `generate.mjs`, `dist/assets/`, or `dist/notes/` in Chicago time. Local previews with uncommitted changes or without Git history use the build date. |
 | Typography, spacing, or theme colors | [dist/assets/style.css](dist/assets/style.css) |
 | Dark and light mode switch | [dist/assets/main.js](dist/assets/main.js) |
 | Prism background | [dist/assets/prism.js](dist/assets/prism.js) sets the palettes, beam angles and animation speed. It draws a still frame when the viewer prefers reduced motion. |
