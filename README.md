@@ -45,8 +45,7 @@ The `pdf` field takes just the filename. Use `pdf: null` while the notes are una
 | CV | Replace [dist/assets/cv_anshdesai.pdf](dist/assets/cv_anshdesai.pdf) with the new PDF, keeping the same filename. The CV link opens it in a new tab. |
 | Page structure | [generate.mjs](generate.mjs) |
 | Typography, spacing, or theme colors | [dist/assets/style.css](dist/assets/style.css) |
-| Wave artwork and palettes | [dist/assets/waves.js](dist/assets/waves.js) |
-| Controls to pause the waves, regenerate the artwork, and switch themes | [dist/assets/main.js](dist/assets/main.js) |
+| Dark and light mode switch | [dist/assets/main.js](dist/assets/main.js) |
 
 ## Rebuild and preview locally
 

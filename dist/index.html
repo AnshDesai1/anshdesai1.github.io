@@ -7,14 +7,12 @@
   <meta name="theme-color" content="#fbfaf6">
   <title>Ansh Desai</title>
   <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="./assets/style.css?v=8d6db94bb3c2">
+  <link rel="stylesheet" href="./assets/style.css?v=d411d0eadc43">
   <script>try { if (localStorage.getItem('ansh-theme') === 'dark') document.documentElement.dataset.theme = 'dark'; } catch {}</script>
-  <script src="./assets/waves.js?v=89ab928a65b2" defer></script>
-  <script src="./assets/main.js?v=f91ef7e20cb6" defer></script>
+  <script src="./assets/main.js?v=385e67e7de07" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
-  <canvas id="wave-canvas" aria-hidden="true"></canvas>
   <div class="sheet">
     <div class="reading-column">
       <header>
@@ -85,12 +83,8 @@
         </section>
       </main>
       <footer>
-        <div id="art-controls" hidden>
-          <button type="button" id="regenerate">Regenerate</button>
-          <button type="button" id="wave-motion" hidden>Pause waves</button>
-          <button type="button" id="theme-toggle">Dark mode</button>
-          <span class="sr-only" id="art-status" role="status"></span>
-        </div>
+        <button type="button" id="theme-toggle" hidden>Dark mode</button>
+        <span class="sr-only" id="theme-status" role="status"></span>
         <small>© 2026 Ansh Desai</small>
       </footer>
     </div>

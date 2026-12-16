@@ -3,7 +3,7 @@ import { access, mkdir, readFile, writeFile } from 'node:fs/promises';
 import { profile, news, publications, lectureNotes } from './content.mjs';
 
 const assets = {};
-for (const name of ['style.css', 'waves.js', 'main.js']) {
+for (const name of ['style.css', 'main.js']) {
   const source = await readFile(`dist/assets/${name}`, 'utf8');
   const revision = createHash('sha256').update(source.replaceAll('\r\n', '\n')).digest('hex').slice(0, 12);
   assets[name] = `./assets/${name}?v=${revision}`;
@@ -59,12 +59,10 @@ function layout({ title, description, active, body }) {
   <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="${assets['style.css']}">
   <script>try { if (localStorage.getItem('ansh-theme') === 'dark') document.documentElement.dataset.theme = 'dark'; } catch {}</script>
-  <script src="${assets['waves.js']}" defer></script>
   <script src="${assets['main.js']}" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
-  <canvas id="wave-canvas" aria-hidden="true"></canvas>
   <div class="sheet">
     <div class="reading-column">
       <header>
@@ -80,12 +78,8 @@ function layout({ title, description, active, body }) {
       <main id="main">${body}
       </main>
       <footer>
-        <div id="art-controls" hidden>
-          <button type="button" id="regenerate">Regenerate</button>
-          <button type="button" id="wave-motion" hidden>Pause waves</button>
-          <button type="button" id="theme-toggle">Dark mode</button>
-          <span class="sr-only" id="art-status" role="status"></span>
-        </div>
+        <button type="button" id="theme-toggle" hidden>Dark mode</button>
+        <span class="sr-only" id="theme-status" role="status"></span>
         <small>© 2026 ${escapeHtml(profile.name)}</small>
       </footer>
     </div>
