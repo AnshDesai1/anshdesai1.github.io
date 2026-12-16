@@ -100,7 +100,7 @@
     const out = -PI / 6 + asin(index * sin(inside + PI / 6));
     const y = entry * (1 + slope * tan(inside)) / (1 - slope * tan(inside));
     const x = y * slope;
-    return u => u < x ? y + (u - x) * tan(inside) : y + (u - x) * tan(out);
+    return { exit: x, at: u => u < x ? y + (u - x) * tan(inside) : y + (u - x) * tan(out) };
   }
 
   function paintLight(t) {
@@ -109,34 +109,45 @@
     const left = -entry * slope;
     const red = trace(entry, angle, 1.415);
     const violet = trace(entry, angle, 1.655);
-    const radius = max(1, size * 0.022);
+    const radius = max(1.65, size * 0.032);
+    const period = width * 0.235;
+    const exit = apexX + violet.exit * size;
     for (let x = 0; x < width; x++) {
       const u = (x - apexX) / size;
       const incoming = u < left;
-      const top = apexY + size * (incoming ? entry + (u - left) * tan(angle) : red(u));
-      const bottom = incoming ? top : apexY + size * violet(u);
+      // A traveling ripple starts at the exit face. The two edges move
+      // slightly out of phase so the fan widens and narrows as it flows.
+      const cycles = max(0, x - exit) / period;
+      const phase = 2 * PI * (cycles - t / 7);
+      const amplitude = 0.105 * period * (1 - Math.exp(-2.3 * cycles));
+      const top = apexY + size * (incoming ? entry + (u - left) * tan(angle) : red.at(u))
+        + amplitude * sin(phase);
+      const bottom = incoming ? top : apexY + size * violet.at(u) + amplitude * sin(phase - 0.62);
       const split = bottom - top;
       const mid = (top + bottom) / 2;
       const half = split / 2 + radius;
       const pulse = (0.5 + 0.5 * cos(u * 4 - 2.5 * t)) ** 5;
-      const aura = radius * (4 + pulse) + split * 0.1;
+      const aura = incoming ? radius * (3 + pulse) : radius * 2.5 + split * 0.1;
       for (let y = max(0, Math.floor(mid - half - aura)); y <= min(height - 1, mid + half + aura); y++) {
         const d = threshold(x, y);
         const distance = abs(y - mid);
         const outside = distance - half;
+        if (incoming) {
+          if (outside <= 0) pixel(x, y, colors.glow[distance < radius * (0.72 + 0.28 * pulse) ? 1 : 0]);
+          else if (outside <= 1.25) pixel(x, y, colors.glass[4]);
+          else if (d < (1 - (outside - 1.25) / aura) ** 2) pixel(x, y, colors.glass[3]);
+          continue;
+        }
         const f = clamp((y - mid) / (2 * half) + 0.5);
         const band = f * (colors.spectrum.length - 1);
         const hue = colors.spectrum[Math.floor(band + threshold(y, x + 1))];
         if (outside > 0) {
-          if (d < 0.77 * (1 - outside / aura) ** 2) {
-            pixel(x, y, incoming ? colors.glass[3] : hue);
-          }
-        } else if (incoming || split < radius || d > split / (radius * 6)) {
+          if (d < 0.77 * (1 - outside / aura) ** 2) pixel(x, y, hue);
+        } else if (split < radius || d > split / (radius * 5)) {
           pixel(x, y, colors.glow[d < 0.45 + 0.5 * pulse ? 1 : 0]);
         } else {
-          const shine = 0.39 + 0.17 * sin(band * 5 + 0.7 * t) + 0.1 * pulse;
+          const shine = 0.36 + 0.16 * sin(band * 5 - phase) + 0.08 * pulse;
           if (d > shine) pixel(x, y, hue);
-          else if (pulse > 0.75 && d < 0.08) pixel(x, y, colors.glow[0]);
         }
       }
     }
@@ -159,7 +170,9 @@
     const room = max(74, min(130, h * 0.11));
     const wide = margin >= 165;
     size = wide ? min(margin * 0.64, h * 0.27, 265) / unit : (room - 6) / unit;
-    apexX = (wide ? margin * 0.55 : w * 0.32) / unit;
+    // On compact screens the incoming ray should clear the heading.
+    const compactX = max(room * 0.85 + 14, margin + 0.46 * room);
+    apexX = (wide ? margin * 0.55 : compactX) / unit;
     apexY = (wide ? max(18, h * 0.038) : 12) / unit;
     colors = document.documentElement.dataset.theme === 'dark' ? dark : light;
     paintSky();
