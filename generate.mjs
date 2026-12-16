@@ -111,7 +111,7 @@ const home = `
 const writings = `
         <section aria-labelledby="lecture-notes">
           <h2 id="lecture-notes">Lecture Notes</h2>
-          <p>I’ve written up lecture notes in LaTeX for several of my classes. If you spot a mistake, please <a href="mailto:${escapeHtml(profile.email)}">let me know</a>.</p>
+          <p>I’ve written up lecture notes in LaTeX for several of my classes. If you spot a mistake, please let me know.</p>
           ${lectureNotes.map(notesBySchool).join('')}
           <p><em>More coming soon</em></p>
         </section>
