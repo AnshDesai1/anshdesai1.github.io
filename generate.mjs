@@ -66,10 +66,6 @@ function layout({ title, description, active, body }) {
   <a class="skip" href="#main">Skip to content</a>
   <canvas id="wave-canvas" aria-hidden="true"></canvas>
   <div class="sheet">
-    <div class="wave-header">
-      <canvas id="wave-strip" aria-hidden="true"></canvas>
-      <button type="button" id="wave-motion" hidden>Pause waves</button>
-    </div>
     <div class="reading-column">
       <header>
         <div class="page-heading">
@@ -86,6 +82,7 @@ function layout({ title, description, active, body }) {
       <footer>
         <div id="art-controls" hidden>
           <button type="button" id="regenerate">Regenerate</button>
+          <button type="button" id="wave-motion" hidden>Pause waves</button>
           <button type="button" id="theme-toggle">Dark mode</button>
           <span class="sr-only" id="art-status" role="status"></span>
         </div>
