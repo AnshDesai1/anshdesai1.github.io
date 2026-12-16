@@ -35,23 +35,31 @@
     // Alternate a pass above the heading with a steeper crossing.
     const acrossTop = upperPass;
     upperPass = !upperPass;
-    const size = Math.min(1.2, Math.max(0.58, width / 1100)) * random(0.86, 1.09);
+    const spacing = random(25, 31);
+    const length = spacing * random(6.5, 7.5);
+    const halfAngle = random(0.67, 0.78);
+    const reach = length * Math.sin(halfAngle);
+    const top = Math.min(130, Math.max(74, height * 0.11));
+    const scale = Math.min(1.2, Math.max(0.58, width / 1100)) * random(0.86, 1.09);
+    // Keep the widest fronts in view on passes along the top edge.
+    const size = acrossTop ? Math.min(scale, 1.1 * top / reach) : scale;
     const margin = (acrossTop ? 12 : 76) * size;
     const left = direction > 0;
     const startX = left ? -margin : width + margin;
     const endX = width - startX;
-    const top = Math.min(130, Math.max(74, height * 0.11));
     let from, to;
     if (acrossTop) {
-      const high = random(0.36, 0.52) * top;
-      const low = random(0.68, 0.88) * top;
+      const high = random(0.88, 0.96) * reach * size;
+      const low = random(1.04, 1.18) * reach * size;
       from = [startX, high];
       to = [endX, low];
       if (Math.random() < 0.45) [from[1], to[1]] = [to[1], from[1]];
       direction *= -1;
     } else if (Math.random() < 0.55) {
-      const near = width * random(0.05, 0.3);
-      const far = width * random(0.01, 0.22);
+      // Leave room on the outside of a vertical pass for the full fan.
+      const inset = Math.min(width * 0.3, reach * size + 10);
+      const near = random(inset, width * 0.3);
+      const far = random(inset, Math.max(inset, width * 0.22));
       from = [left ? near : width - near, -margin];
       to = [left ? far : width - far, height + margin];
       if (Math.random() < 0.35) [from, to] = [to, from];
@@ -63,53 +71,47 @@
     const dx = to[0] - from[0];
     const dy = to[1] - from[1];
     const distance = Math.hypot(dx, dy);
-    const spacing = random(25, 31);
-    const length = spacing * random(7, 9);
     const duration = random(8, 10);
     colorIndex = (colorIndex + 1 + Math.floor(Math.random() * 3)) % colors.light.length;
     wave = {
       x: from[0], y: from[1], angle: Math.atan2(dy, dx),
-      size, length, spacing, colorIndex,
+      size, length, spacing, halfAngle, colorIndex,
       elapsed: 0, duration, gap: random(0.6, 1.3),
       speed: (distance + size * length) / duration,
-      spread: random(42, 64), phase: Math.random(),
+      phase: Math.random(),
     };
-  }
-
-  // Each curved front tapers at both tips.
-  function crest(x, radius, depth, thickness, ink, opacity) {
-    ctx.globalAlpha = opacity;
-    ctx.fillStyle = ink;
-    ctx.beginPath();
-    ctx.moveTo(x - depth, -radius);
-    ctx.quadraticCurveTo(x + depth, 0, x - depth, radius);
-    ctx.quadraticCurveTo(x + depth - 2 * thickness, 0, x - depth, -radius);
-    ctx.fill();
   }
 
   function drawWave(wave, dark) {
     const palette = colors[dark ? 'dark' : 'light'][wave.colorIndex];
-    const { length, spacing, spread } = wave;
+    const { length, spacing, halfAngle } = wave;
     const distance = wave.elapsed * wave.speed;
     const travel = distance / wave.size;
     ctx.save();
     ctx.translate(wave.x, wave.y);
     ctx.rotate(wave.angle);
-    ctx.translate(distance, 0);
+    ctx.translate(distance - length * wave.size, 0);
     ctx.scale(wave.size, wave.size);
 
-    // Crests propagate through a symmetric envelope and fade at both ends.
+    // Concentric fronts grow from a shared origin and fade at the outer radius.
     const phase = (wave.phase + travel / (spacing * 4)) % 1;
-    const ink = ctx.createLinearGradient(0, 0, -length, 0);
-    palette.forEach((color, i) => ink.addColorStop(i / (palette.length - 1), color));
+    const ink = ctx.createRadialGradient(0, 0, 0, 0, 0, length);
+    palette.forEach((color, i) => ink.addColorStop(1 - i / (palette.length - 1), color));
+    ctx.strokeStyle = ink;
+    ctx.lineCap = 'round';
 
-    for (let d = (1 - phase) * spacing; d < length; d += spacing) {
-      const t = d / length;
-      const power = Math.sin(Math.PI * t);
-      const radius = spread * (0.85 + 0.15 * power);
-      const depth = 0.63 * radius;
-      crest(-d, radius, depth, spacing * 0.63, ink, power * 0.26);
-      crest(-d, radius, depth, 4 + power * 3, ink, power);
+    for (let radius = phase * spacing; radius < length; radius += spacing) {
+      const power = Math.min(1, radius / spacing - 0.35, (length - radius) / spacing);
+      if (power <= 0) continue;
+      const thickness = 4 + 5 * radius / length;
+      ctx.beginPath();
+      ctx.arc(0, 0, radius, -halfAngle, halfAngle);
+      ctx.lineWidth = thickness * 1.9;
+      ctx.globalAlpha = power * 0.18;
+      ctx.stroke();
+      ctx.lineWidth = thickness;
+      ctx.globalAlpha = power;
+      ctx.stroke();
     }
     ctx.restore();
   }
