@@ -2,180 +2,198 @@
   const canvas = document.getElementById('prism');
   const ctx = canvas.getContext('2d');
   if (!ctx) return;
-
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
-  const { sin, cos, asin, tan, abs, min, max, PI } = Math;
-  const rad = PI / 180;
-  const slope = tan(30 * rad);
-  const clamp = x => min(1, max(0, x));
+  const { sin, cos, asin, tan, abs, min, max, exp, PI } = Math;
+  const deg = PI / 180;
+  const clamp = value => min(1, max(0, value));
   const bayer = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
-  const threshold = (x, y) => (bayer[(x & 3) + 4 * (y & 3)] + 0.5) / 16;
+  const threshold = (x, y) => (bayer[(x & 3) + 4 * (y & 3)] - 7.5) / 16;
 
-  // Keep colors discrete, including at the boundaries between spectral bands.
-  function palette(list) {
-    return list.split(' ').map(hex => {
-      const color = parseInt(hex, 16);
-      return [color >> 16, color >> 8 & 255, color & 255];
-    });
-  }
-  const light = {
-    sky: palette('f7f3e7 e8dfc7 b7c6d1 7995ab'),
-    glass: palette('fffdf0 e4f1ef bed6df 93b3c9 6a8eab 405f81'),
-    spectrum: palette('db7167 ed9a5f efc655 8dbe81 41bcb9 6096d4 897ace b080ba'),
-    glow: palette('fffcdf ffffff'),
-  };
-  const dark = {
-    sky: palette('111521 1c2336 293d58 456181'),
-    glass: palette('e7ffff 95def0 5698b8 395782 273957 7dc3e1'),
-    spectrum: palette('ff727b ffaa64 ffda71 83dc8a 49e0da 5dacf9 9685ff d081e4'),
-    glow: palette('feefbd ffffff'),
-  };
-  let width, height, image, sky, colors, apexX, apexY, size;
+  // Wavelength in micrometers and the RGB contribution of each part of white light.
+  const spectrum = [
+    [0.68, [0.44, 0.055, 0.055]], [0.61, [0.39, 0.16, 0.065]],
+    [0.57, [0.28, 0.285, 0.08]], [0.53, [0.09, 0.39, 0.14]],
+    [0.49, [0.045, 0.23, 0.27]], [0.455, [0.05, 0.12, 0.38]],
+    [0.42, [0.075, 0.085, 0.35]],
+  ];
+  const white = [1, 0.97, 0.89];
+  const cool = [0.25, 0.41, 0.88];
+  const amber = [0.85, 0.46, 0.2];
+  let width, height, image, ground, energy, dark, size, tilt, swing, originX, originY;
 
-  function pixel(x, y, color) {
-    const i = 4 * (y * width + x);
-    image.data[i] = color[0];
-    image.data[i + 1] = color[1];
-    image.data[i + 2] = color[2];
-    image.data[i + 3] = 255;
+  // Local coordinates put the tip of the glass at (0, 0) and its heel at (left, 1).
+  const left = tan(9 * deg), right = tan(41 * deg);
+  const cornerY = 0.685, cornerX = right * cornerY;
+  const baseSlope = (cornerY - 1) / (cornerX - left);
+  const baseNormal = PI / 2 + Math.atan(baseSlope);
+  function project(x, y) {
+    return [originX + size * (x * cos(tilt) - y * sin(tilt)),
+            originY + size * (y * cos(tilt) + x * sin(tilt))];
   }
 
-  // A warped field of light and shade, quantized on a stationary screen.
-  // Cache this layer so only the prism and its rays need to be animated.
-  function paintSky() {
-    const scale = min(width, height) / 6;
+  // Cache the unlit scene. The bevels and narrow back face use the same geometry
+  // as the ray intersections, with a slight offset for the thickness of the glass.
+  function paintGround() {
+    const c = cos(tilt), s = sin(tilt);
+    const edge = 1 / size;
+    const shiftLeft = 0.09 - 0.045 * left;
+    const shiftRight = 0.755 * (0.09 - 0.045 * right);
+    const shiftBase = 0.81 * (0.045 - 0.09 * baseSlope);
     for (let y = 0; y < height; y++) {
       for (let x = 0; x < width; x++) {
-        const u = x / scale, v = y / scale;
-        const a = u + 0.52 * sin(1.8 * v + sin(u * 2)) + 0.15 * cos(4 * v - u);
-        const b = v + 0.49 * cos(1.7 * u - v) + 0.13 * sin(4 * u + v);
-        const field = sin(2.2 * a + b) + cos(2.6 * b - a) + 0.24 * sin(5 * a + 3 * b);
-        const ribbon = 1 / (1 + 33 * field * field);
-        const shade = 0.78 + 0.31 * cos(a - b) + 0.26 * sin(3 * a) + 1.21 * ribbon;
-        pixel(x, y, colors.sky[Math.floor(shade + threshold(x, y))]);
-      }
-    }
-    sky = image.data.slice();
-  }
-
-  // The front face is an equilateral triangle with a short extrusion up and left.
-  // Coordinates are relative to the apex, measured in units of prism height.
-  function paintGlass(t) {
-    const dx = 0.14, dy = 0.065;
-    const edge = 1 / size;
-    for (let y = Math.floor(apexY - size * dy); y <= apexY + size; y++) {
-      const v = (y - apexY) / size;
-      for (let x = Math.floor(apexX - size * (slope + dx)); x <= apexX + size * slope; x++) {
-        const u = (x - apexX) / size;
+        const u = ((x - originX) * c + (y - originY) * s) / size;
+        const v = ((y - originY) * c - (x - originX) * s) / size;
         const d = threshold(x, y);
-        const side = (slope * v - abs(u)) * 0.866;
-        let shade;
-        if (side < 0) {
-          const across = -(u + slope * v) / (dx + slope * dy);
-          const along = v + dy * across;
-          if (across < 0 || across > 1 || along < 0 || along > 1) continue;
-          shade = 2 + 1.7 * across + 0.5 * sin(14 * along + 0.5 * t);
-          if (across > 1 - edge / dx || along < edge || along > 1 - edge) shade = 5;
-          else if (across > 0.74 || across < 0.18) shade = 1;
-        } else {
-          const bevel = min(side, 1 - v);
-          const sheen = u + 0.51 * v - 0.055 * sin(0.55 * t);
-          shade = 1.05 + 1.45 * v + 0.52 * sin(7 * u + 2 * v);
-          if (u > slope * (v + dy) - dx) shade += 1.1;
-          if (v > 1 - dy) shade += 0.9;
-          if ((sheen > 0.2 && sheen < 0.29) || abs(sheen - 0.34) < 0.012) shade -= 1.25;
-          if (bevel < edge) shade = 5;
-          else if (bevel < edge * 2) shade = 0;
-          else if (bevel < edge * 3) shade = 2;
+        const r2 = (u - 0.3) ** 2 + (v - 0.55) ** 2;
+        const haze = 1 / (1 + r2 * 0.4);
+        const ambient = haze + 0.12 * cos(x / width * 5 + y / height * 2);
+        const i = (y * width + x) * 4;
+        const shade = dark ? 21 + 9 * ambient : 241 - 27 * ambient;
+        let rgb = dark ? [shade, shade + 2, shade + 5 + haze * 6]
+                       : [shade, shade + haze * 3, shade - 5 + haze * 11];
+        const a = u - left * v, b = (right * v - u) * 0.755;
+        const base = (1 + baseSlope * (u - left) - v) * 0.81;
+        const rim = min(a, b, base);
+        const depth = max(-b / shiftRight, -base / shiftBase);
+        if (rim >= 0) {
+          const reflection = clamp(0.16 + 0.58 * v + 0.24 * u + d * 0.15);
+          rgb = [178 + 61 * reflection, 151 + 74 * reflection, 121 + 83 * reflection];
+          if (a < shiftLeft) rgb = [190, 178, 170];
+          if (base < shiftBase) rgb = [174, 166, 158];
+          if (b < 0.045) rgb = [229, 199, 166];
+          if (rim < edge) rgb = [247, 230, 205];
+          if (abs(a - shiftLeft) < 0.5 * edge || abs(base - shiftBase) < 0.5 * edge) rgb = [229, 219, 206];
+        } else if (depth >= 0 && depth <= 1 && a >= depth * shiftLeft) {
+          const glint = 0.47 + 0.38 * cos(8 * depth + 4 * u) + d * 0.15;
+          rgb = [92 + 140 * glint, 88 + 133 * glint, 95 + 116 * glint];
+          if (depth > 0.86) rgb = [229, 224, 215];
         }
-        pixel(x, y, colors.glass[max(0, min(5, Math.floor(shade + d)))]);
+        for (let k = 0; k < 3; k++) ground[i + k] = rgb[k] + d * (dark ? 4 : 6);
+        ground[i + 3] = 255;
       }
     }
   }
 
-  // Snell's law at each air/glass interface. The index range is deliberately
-  // exaggerated to make the dispersion legible even on a small pixel grid.
-  function trace(entry, angle, index) {
-    const inside = PI / 6 + asin(sin(angle - PI / 6) / index);
-    const out = -PI / 6 + asin(index * sin(inside + PI / 6));
-    const y = entry * (1 + slope * tan(inside)) / (1 - slope * tan(inside));
-    const x = y * slope;
-    return { exit: x, at: u => u < x ? y + (u - x) * tan(inside) : y + (u - x) * tan(out) };
+  // Rasterize a finite-width ray by walking along its dominant screen axis.
+  // Accumulate light before applying the display curve so overlapping rays mix.
+  function beam(from, angle, length, radius, spread, intensity, color) {
+    const [x, y] = project(...from);
+    const dx = cos(angle + tilt), dy = sin(angle + tilt);
+    const vertical = abs(dy) > abs(dx);
+    const start = vertical ? y : x, across = vertical ? x : y;
+    const step = vertical ? dy : dx, drift = vertical ? dx : dy;
+    const rows = vertical ? height : width, columns = vertical ? width : height;
+    const end = start + step * length;
+    const first = max(0, Math.ceil(min(start, end)));
+    const last = min(rows - 1, Math.floor(max(start, end)));
+    for (let i = first; i <= last; i++) {
+      const distance = (i - start) / step;
+      const center = across + distance * drift;
+      const sigma = radius + spread * distance;
+      const extent = 3 * sigma / abs(step);
+      const light = intensity / (1 + 1.1 * distance / width);
+      const lower = max(0, Math.ceil(center - extent));
+      const upper = min(columns - 1, Math.floor(center + extent));
+      for (let j = lower; j <= upper; j++) {
+        const offset = (j - center) * step / sigma;
+        const power = light * exp(-0.5 * offset * offset);
+        const index = 4 * (vertical ? i * width + j : j * width + i);
+        energy[index] += power * color[0];
+        energy[index + 1] += power * color[1];
+        energy[index + 2] += power * color[2];
+      }
+    }
   }
 
   function paintLight(t) {
-    const angle = (-39 + 3.6 * sin(t * 0.39)) * rad;
-    const entry = 0.575 + 0.064 * sin(t * 0.62);
-    const left = -entry * slope;
-    const red = trace(entry, angle, 1.415);
-    const violet = trace(entry, angle, 1.655);
-    const radius = max(1.65, size * 0.032);
-    const period = width * 0.235;
-    const exit = apexX + violet.exit * size;
-    for (let x = 0; x < width; x++) {
-      const u = (x - apexX) / size;
-      const incoming = u < left;
-      // A traveling ripple starts at the exit face. The two edges move
-      // slightly out of phase so the fan widens and narrows as it flows.
-      const cycles = max(0, x - exit) / period;
-      const phase = 2 * PI * (cycles - t / 7);
-      const amplitude = 0.105 * period * (1 - Math.exp(-2.3 * cycles));
-      const top = apexY + size * (incoming ? entry + (u - left) * tan(angle) : red.at(u))
-        + amplitude * sin(phase);
-      const bottom = incoming ? top : apexY + size * violet.at(u) + amplitude * sin(phase - 0.62);
-      const split = bottom - top;
-      const mid = (top + bottom) / 2;
-      const half = split / 2 + radius;
-      const pulse = (0.5 + 0.5 * cos(u * 4 - 2.5 * t)) ** 5;
-      const aura = incoming ? radius * (3 + pulse) : radius * 2.5 + split * 0.1;
-      for (let y = max(0, Math.floor(mid - half - aura)); y <= min(height - 1, mid + half + aura); y++) {
-        const d = threshold(x, y);
-        const distance = abs(y - mid);
-        const outside = distance - half;
-        if (incoming) {
-          if (outside <= 0) pixel(x, y, colors.glow[distance < radius * (0.72 + 0.28 * pulse) ? 1 : 0]);
-          else if (outside <= 1.25) pixel(x, y, colors.glass[4]);
-          else if (d < (1 - (outside - 1.25) / aura) ** 2) pixel(x, y, colors.glass[3]);
-          continue;
-        }
-        const f = clamp((y - mid) / (2 * half) + 0.5);
-        const band = f * (colors.spectrum.length - 1);
-        const hue = colors.spectrum[Math.floor(band + threshold(y, x + 1))];
-        if (outside > 0) {
-          if (d < 0.77 * (1 - outside / aura) ** 2) pixel(x, y, hue);
-        } else if (split < radius || d > split / (radius * 5)) {
-          pixel(x, y, colors.glow[d < 0.45 + 0.5 * pulse ? 1 : 0]);
-        } else {
-          const shine = 0.36 + 0.16 * sin(band * 5 - phase) + 0.08 * pulse;
-          if (d > shine) pixel(x, y, hue);
-        }
-      }
+    const far = width + height;
+    const radius = max(1.05, size * 0.024);
+    const entry = 0.59 + 0.032 * sin(t * 0.48);
+    const source = [entry * left, entry];
+    const angle = (-8.6 + swing * sin(0.34 * t)) * deg;
+    const brightness = 1 + 0.055 * sin(0.54 * t);
+    beam(source, angle + PI, far, radius * 2.6, 0.01, 0.85, cool);
+    beam(source, angle + PI, far, radius, 0.003, 3.5 * brightness, white);
+
+    // Cauchy dispersion and Snell's law on the two sloping faces. Let the
+    // beams separate naturally with distance from their individual exit points.
+    for (const [wavelength, color] of spectrum) {
+      const n = 1.558 + 0.0138 / (wavelength * wavelength);
+      const inside = -9 * deg + asin(sin(angle + 9 * deg) / n);
+      const exitY = entry * (1 - left * tan(inside)) / (1 - right * tan(inside));
+      const exit = [exitY * right, exitY];
+      const outgoing = -41 * deg + asin(n * sin(inside + 41 * deg));
+      beam(source, inside, size * (exit[0] - source[0]) / cos(inside), radius, 0.012, 0.8, color);
+      beam(exit, outgoing, far, radius * 1.13, 0.009, 1.48 * brightness, color);
+      beam(exit, outgoing, far, radius * 3.5, 0.036, 0.15, color);
+
+      // Weaker reflection from the far face, then the base, back through the left face.
+      const bounce = 98 * deg - inside;
+      const length = (1 + baseSlope * (exit[0] - left) - exitY) / (sin(bounce) - baseSlope * cos(bounce));
+      const heel = [exit[0] + length * cos(bounce), exitY + length * sin(bounce)];
+      const back = 2 * baseNormal - PI - bounce;
+      const y = (heel[1] - heel[0] * tan(back)) / (1 - left * tan(back));
+      const reflected = PI - 9 * deg + asin(n * sin(back - PI + 9 * deg));
+      beam(exit, bounce, length * size, radius, 0.01, 0.38, color);
+      beam(heel, back, size * (left * y - heel[0]) / cos(back), radius, 0.01, 0.28, color);
+      beam([left * y, y], reflected, far, radius, 0.045, 0.21, color);
     }
+
+    // Dim, defocused edge reflections give the glass a sense of depth.
+    const glint = [entry * 0.79, entry * 0.91];
+    const bottom = [left + 0.06, 1];
+    beam(glint, angle, far, radius * 2, 0.033, 0.51, cool);
+    beam(glint, angle + 0.045, far, radius, 0.016, 0.18, amber);
+    beam(glint, angle + 1.04, far, radius, 0.009, 0.46, [0.82, 0.23, 0.15]);
+    beam(glint, angle + 1.07, far, radius, 0.005, 0.51, [1, 0.83, 0.47]);
+    beam(bottom, angle + 1.19, far, radius * 1.35, 0.039, 0.56, cool);
+    beam(bottom, angle + 2.03, far, radius * 1.7, 0.029, 0.19, cool);
+    beam(bottom, angle + 2.12, far, radius * 1.2, 0.015, 0.19, amber);
+    beam(bottom, angle + 2.94, far, radius * 1.7, 0.038, 0.25, amber);
+    beam(source, angle + 4.39, far, radius * 2.6, 0.125, 0.8, [0.13, 0.28, 0.86]);
+    beam(source, angle + 4.28, far, radius * 1.5, 0.042, 0.49, [0.87, 0.14, 0.21]);
+    beam(source, angle + 4.22, far, radius, 0.041, 1.12, white);
   }
 
   function draw(t) {
-    image.data.set(sky);
-    paintGlass(t);
+    energy.fill(0);
     paintLight(t);
+    image.data.set(ground);
+    for (let i = 0; i < energy.length; i += 4) {
+      const peak = max(energy[i], energy[i + 1], energy[i + 2]);
+      if (!peak) continue;
+      const d = threshold(i / 4 % width, Math.floor(i / 4 / width));
+      for (let k = i; k < i + 3; k++) {
+        const channel = energy[k];
+        const value = dark
+          ? ground[k] + (255 - ground[k]) * (1 - exp(-channel))
+          : ground[k] + (255 - ground[k]) * clamp(channel - 0.4)
+            - 131 * (peak - channel) / (0.55 + peak) - 51 * peak * exp(-2 * peak);
+        image.data[k] = ground[k] + 21 * Math.round((value - ground[k]) / 21 + d);
+      }
+    }
     ctx.putImageData(image, 0, 0);
   }
 
   function resize() {
-    const w = canvas.clientWidth, h = canvas.clientHeight;
+    const w = max(1, canvas.clientWidth), h = max(1, canvas.clientHeight);
     const unit = max(w < 940 ? 2 : 3, Math.ceil(max(w, h) / 600));
     width = canvas.width = Math.ceil(w / unit);
     height = canvas.height = Math.ceil(h / unit);
     image = ctx.createImageData(width, height);
+    ground = new Uint8ClampedArray(image.data.length);
+    energy = new Float32Array(image.data.length);
     const margin = (w - 700) / 2;
     const room = max(74, min(130, h * 0.11));
     const wide = margin >= 165;
-    size = wide ? min(margin * 0.64, h * 0.27, 265) / unit : (room - 6) / unit;
-    // On compact screens the incoming ray should clear the heading.
-    const compactX = max(room * 0.85 + 14, margin + 0.46 * room);
-    apexX = (wide ? margin * 0.55 : compactX) / unit;
-    apexY = (wide ? max(18, h * 0.038) : 12) / unit;
-    colors = document.documentElement.dataset.theme === 'dark' ? dark : light;
-    paintSky();
+    size = wide ? min(margin * 0.47, h * 0.21, 215) / unit : (room - 14) / unit;
+    // On smaller screens keep the refracted beam within the space above the text.
+    tilt = (wide ? 0 : -18.15) * deg;
+    swing = wide ? 1.65 : 0.7;
+    originX = (wide ? margin * 0.34 : max(room * 0.69, margin * 0.94)) / unit;
+    originY = (wide ? h * 0.12 : 12) / unit;
+    dark = document.documentElement.dataset.theme === 'dark';
+    paintGround();
     draw(time);
   }
 
