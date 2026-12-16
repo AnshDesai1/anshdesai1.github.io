@@ -32,9 +32,31 @@ body {
   font: 400 1.0625rem/1.5 Inconsolata, Consolas, monospace;
   overflow-wrap: break-word;
 }
+#prism {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  image-rendering: pixelated;
+}
 .sheet {
+  position: relative;
+  isolation: isolate;
   width: min(100%, 788px);
   margin: clamp(74px, 11vh, 130px) auto 36px;
+}
+.sheet::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -15px -32px -32px;
+  background: var(--paper);
+  opacity: .97;
+  mask-image: linear-gradient(to right, transparent, #000 62px calc(100% - 62px), transparent),
+              linear-gradient(to bottom, transparent, #000 40px calc(100% - 52px), transparent);
+  mask-composite: intersect;
+  pointer-events: none;
 }
 .reading-column {
   max-width: 788px;
@@ -80,6 +102,9 @@ button { font: inherit; padding: 4px 0; border: 0; background: transparent; curs
 [hidden] { display: none; }
 .skip, .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 .skip:focus { width: auto; height: auto; clip-path: none; z-index: 2; padding: 8px; background: var(--paper); }
+@media (max-width: 875px) {
+  .sheet::before { inset-inline: 0; mask-size: calc(100% + 94px) 100%, 100% 100%; mask-position: center; }
+}
 @media (max-width: 830px) {
   .reading-column { padding-top: 24px; }
 }
@@ -90,6 +115,6 @@ button { font: inherit; padding: 4px 0; border: 0; background: transparent; curs
 @media print {
   body, .sheet { color: #000; background: #fff; }
   .sheet { box-shadow: none; margin: 0 auto; }
-  .page-nav, footer { display: none; }
+  #prism, .sheet::before, .page-nav, footer { display: none; }
   .papers li { break-inside: avoid; }
 }

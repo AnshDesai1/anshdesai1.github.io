@@ -46,6 +46,7 @@ The `pdf` field takes just the filename. Use `pdf: null` while the notes are una
 | Page structure | [generate.mjs](generate.mjs) |
 | Typography, spacing, or theme colors | [dist/assets/style.css](dist/assets/style.css) |
 | Dark and light mode switch | [dist/assets/main.js](dist/assets/main.js) |
+| Prism background | [dist/assets/prism.js](dist/assets/prism.js) sets the palettes, beam angles and animation speed. It draws a still frame when the viewer prefers reduced motion. |
 
 ## Rebuild and preview locally
 

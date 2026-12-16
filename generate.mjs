@@ -3,7 +3,7 @@ import { access, mkdir, readFile, writeFile } from 'node:fs/promises';
 import { profile, news, publications, lectureNotes } from './content.mjs';
 
 const assets = {};
-for (const name of ['style.css', 'main.js']) {
+for (const name of ['style.css', 'main.js', 'prism.js']) {
   const source = await readFile(`dist/assets/${name}`, 'utf8');
   const revision = createHash('sha256').update(source.replaceAll('\r\n', '\n')).digest('hex').slice(0, 12);
   assets[name] = `./assets/${name}?v=${revision}`;
@@ -60,8 +60,10 @@ function layout({ title, description, active, body }) {
   <link rel="stylesheet" href="${assets['style.css']}">
   <script>try { if (localStorage.getItem('ansh-theme') === 'dark') document.documentElement.dataset.theme = 'dark'; } catch {}</script>
   <script src="${assets['main.js']}" defer></script>
+  <script src="${assets['prism.js']}" defer></script>
 </head>
 <body>
+  <canvas id="prism" aria-hidden="true"></canvas>
   <a class="skip" href="#main">Skip to content</a>
   <div class="sheet">
     <div class="reading-column">
