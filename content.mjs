@@ -141,20 +141,6 @@ export const lectureNotes = [
     school: 'UDelaware',
     courses: [
       {
-        title: 'Fundamentals of Real Analysis',
-        code: 'MATH 600',
-        instructor: 'Mark Gockenbach',
-        term: 'Fall 2024',
-        pdf: 'math600.pdf',
-      },
-      {
-        title: 'Numerical Analysis and Optimization',
-        code: 'MATH 612',
-        instructor: 'Mark Gockenbach',
-        term: 'Spring 2024',
-        pdf: 'math612.pdf',
-      },
-      {
         title: 'Mathematical Data Science',
         code: 'MATH 637',
         instructor: 'Ke Chen',
@@ -168,6 +154,20 @@ export const lectureNotes = [
         term: 'Spring 2025',
         pdf: 'cisc820.pdf',
         finalPresentation: 'qsvt.pdf',
+      },
+      {
+        title: 'Fundamentals of Real Analysis',
+        code: 'MATH 600',
+        instructor: 'Mark Gockenbach',
+        term: 'Fall 2024',
+        pdf: 'math600.pdf',
+      },
+      {
+        title: 'Numerical Analysis and Optimization',
+        code: 'MATH 612',
+        instructor: 'Mark Gockenbach',
+        term: 'Spring 2024',
+        pdf: 'math612.pdf',
       },
     ],
   },
