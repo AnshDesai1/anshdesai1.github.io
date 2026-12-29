@@ -1,7 +1,7 @@
 import { spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { access, mkdir, readFile, writeFile } from 'node:fs/promises';
-import { profile, news, publications, lectureNotes, resources } from './content.mjs';
+import { profile, news, publications, teaching, lectureNotes, resources } from './content.mjs';
 
 // Count site inputs only, so documentation edits and rebuilds keep the same date.
 const siteFiles = ['content.mjs', 'generate.mjs', 'dist/assets', 'dist/notes'];
@@ -148,6 +148,15 @@ const home = `
           <ol class="papers" role="list">
             ${publications.map(paper).join('\n            ')}
           </ol>
+        </section>
+        <section aria-labelledby="teaching">
+          <h2 id="teaching">Teaching</h2>
+          <ul class="teaching" role="list">
+            ${teaching.map(({ course, role, dates }) => `<li>
+              <span><strong>${escapeHtml(course)}</strong> <span class="teaching-role">· ${escapeHtml(role)}</span></span>
+              <span class="teaching-dates">${escapeHtml(dates)}</span>
+            </li>`).join('\n            ')}
+          </ul>
         </section>`;
 
 const writings = `

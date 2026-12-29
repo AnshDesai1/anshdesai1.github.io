@@ -84,7 +84,7 @@ a, button {
 }
 a:hover, button:hover { color: var(--ink); }
 :focus-visible { outline: 2px solid var(--link); outline-offset: 3px; }
-.profile-links, .news, .papers { padding: 0; margin: 0; list-style: none; }
+.profile-links, .news, .papers, .teaching { padding: 0; margin: 0; list-style: none; }
 .profile-links { row-gap: 3px; }
 .profile-links li { display: inline; }
 .bio, .resources { margin-top: 23px; }
@@ -98,11 +98,15 @@ section { margin-top: 28px; }
 .news li { display: grid; grid-template-columns: 9ch 1fr; gap: 10px; margin-bottom: 8px; }
 .date, .venue, .number { color: var(--muted); }
 .date { white-space: nowrap; }
-.papers, .course-notes { font-size: 1rem; line-height: 1.4; }
+.papers, .course-notes, .teaching { font-size: 1rem; line-height: 1.4; }
 .papers li { display: grid; grid-template-columns: 3ch minmax(0, 1fr); gap: 10px; margin-bottom: 18px; }
 .paper-title { font-weight: 700; }
 .venue { font-style: italic; }
 .paper-links { color: var(--muted); }
+.teaching li { display: flex; flex-wrap: wrap; justify-content: space-between; column-gap: 16px; break-inside: avoid; }
+.teaching li + li { margin-top: 12px; }
+.teaching-role { white-space: nowrap; }
+.teaching-dates { color: var(--muted); }
 footer {
   display: grid;
   grid-template-columns: 1fr auto 1fr;
@@ -125,6 +129,9 @@ button { font: inherit; padding: 4px 0; border: 0; background: transparent; curs
 }
 @media (max-width: 830px) {
   .reading-column { padding-top: 24px; }
+}
+@media (max-width: 40rem) {
+  .teaching li { flex-direction: column; }
 }
 @media (max-width: 36rem) {
   footer { grid-template-columns: auto 1fr; }
