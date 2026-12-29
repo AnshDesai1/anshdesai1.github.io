@@ -153,7 +153,7 @@ export const resources = {
     {
       label: 'LaTeX Usage Guide',
       href: 'https://www.read.seas.harvard.edu/~kohler/latex.html',
-      caption: 'By Eddie Kohler',
+      caption: 'By Eddie Kohler.',
     },
     {
       label: 'CS PhD Statements of Purpose',
