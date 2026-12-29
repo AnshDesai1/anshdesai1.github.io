@@ -176,8 +176,7 @@ export const lectureNotes = [
         code: 'MATH 315',
         instructor: 'Novi Bong',
         term: 'Spring 2025',
-        pdf: null,
-        showWithoutPdf: true,
+        pdf: 'math315.pdf',
       },
       {
         title: 'Fundamentals of Real Analysis',
