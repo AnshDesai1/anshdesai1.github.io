@@ -178,6 +178,22 @@ export const lectureNotes = [
         pdf: 'math315.pdf',
       },
       {
+        title: 'Numerical Discretization',
+        code: 'MATH 611',
+        instructor: 'Constantin Bacuta',
+        term: 'Spring 2025',
+        pdf: null,
+        showWithoutPdf: true,
+      },
+      {
+        title: 'Finite Element Methods',
+        code: 'MATH 838',
+        instructor: 'Constantin Bacuta',
+        term: 'Spring 2025',
+        pdf: null,
+        showWithoutPdf: true,
+      },
+      {
         title: 'Fundamentals of Real Analysis',
         code: 'MATH 600',
         instructor: 'Mark Gockenbach',
