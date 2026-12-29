@@ -152,8 +152,7 @@ export const lectureNotes = [
         code: 'MATH 637',
         instructor: 'Ke Chen',
         term: 'Spring 2025',
-        pdf: null,
-        showWithoutPdf: true,
+        pdf: 'math637.pdf',
       },
       {
         title: 'Quantum Algorithms',

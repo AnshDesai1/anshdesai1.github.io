@@ -54,10 +54,9 @@ function paper({ title, authors, venue, paperUrl, arxiv }, index) {
         </li>`;
 }
 
-function noteTitle({ title, pdf }) {
-  return pdf
-    ? `<a class="note-title" href="./notes/${encodeURIComponent(pdf)}">${escapeHtml(title)}</a>`
-    : `<span class="note-title">${escapeHtml(title)}</span>`;
+function notesLink({ title, pdf }) {
+  if (!pdf) return '';
+  return ` <span class="notes-link">· <a href="./notes/${encodeURIComponent(pdf)}" aria-label="Notes for ${escapeHtml(title)} (PDF)">Notes</a></span>`;
 }
 
 function notesBySchool({ school, courses }) {
@@ -66,8 +65,8 @@ function notesBySchool({ school, courses }) {
 
   const entries = visible.map(course => `
           <li>
-            ${noteTitle(course)}${course.underConstruction ? ' <em class="draft">(under construction)</em>' : ''}
-            <div class="course-details">${escapeHtml(course.code)} · Prof. ${escapeHtml(course.instructor)} · ${escapeHtml(course.term)}</div>
+            <span class="note-title">${escapeHtml(course.title)}</span>${course.underConstruction ? ' <em class="draft">(under construction)</em>' : ''}
+            <div class="course-details">${escapeHtml(course.code)} · Prof. ${escapeHtml(course.instructor)} · ${escapeHtml(course.term)}${notesLink(course)}</div>
           </li>`);
   return `<h3>${escapeHtml(school)}</h3>
         <ul class="course-notes">${entries.join('')}

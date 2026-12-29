@@ -74,7 +74,8 @@ h3 { margin: 20px 0 10px; font-size: 1.125rem; }
 .course-notes { list-style: none; margin: 0 0 12px; padding: 0; }
 .course-notes li + li { margin-top: 12px; }
 .note-title { font-weight: 700; }
-.course-details, .draft { color: var(--muted); font-size: 1rem; }
+.course-details, .draft { color: var(--muted); }
+.notes-link { white-space: nowrap; }
 a, button {
   color: var(--link);
   text-decoration: underline;
@@ -97,7 +98,7 @@ section { margin-top: 28px; }
 .news li { display: grid; grid-template-columns: 9ch 1fr; gap: 10px; margin-bottom: 8px; }
 .date, .venue, .number { color: var(--muted); }
 .date { white-space: nowrap; }
-.papers { font-size: 1rem; line-height: 1.4; }
+.papers, .course-notes { font-size: 1rem; line-height: 1.4; }
 .papers li { display: grid; grid-template-columns: 3ch minmax(0, 1fr); gap: 10px; margin-bottom: 18px; }
 .paper-title { font-weight: 700; }
 .venue { font-style: italic; }

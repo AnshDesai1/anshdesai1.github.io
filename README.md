@@ -24,7 +24,7 @@ For a published paper, add the journal citation in `venue` and the publisher’s
 
 1. Copy the PDF into `dist/notes/` with a descriptive filename, such as `numerical-analysis.pdf`.
 2. Find the matching `school` in the `lectureNotes` array in [content.mjs](content.mjs). If the course is already listed, update its `pdf` value. Otherwise add an entry to the school’s `courses` array, using the format below.
-3. Run `node generate.mjs`, open `dist/writings.html`, and follow the course’s PDF link to check the notes.
+3. Run `node generate.mjs`, open `dist/writings.html`, and follow the **Notes** link next to the course term to check the PDF.
 
 ```js
 {
@@ -36,7 +36,7 @@ For a published paper, add the journal citation in `venue` and the publisher’s
 },
 ```
 
-The `pdf` field takes just the filename. Use `pdf: null` to keep a course hidden. Add `showWithoutPdf: true` to display the course as plain text until the notes are ready. When you replace `null` with the filename, the title automatically becomes a link. To share a draft, give it a PDF and set `underConstruction: true`.
+The `pdf` field takes just the filename. Use `pdf: null` to keep a course hidden. Add `showWithoutPdf: true` to display the course as plain text until the notes are ready. When you replace `null` with the filename, the site adds a **· Notes** link after the term. To share a draft, give it a PDF and set `underConstruction: true`.
 
 ## Add a resource
 
