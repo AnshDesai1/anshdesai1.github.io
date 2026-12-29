@@ -81,8 +81,7 @@ export const lectureNotes = [
         code: 'CAAM 31215',
         instructor: 'Guillaume Bal',
         term: 'Spring 2026',
-        pdf: null,
-        showWithoutPdf: true,
+        pdf: 'caam31215.pdf',
       },
       {
         title: 'Statistical Optimal Transport',
