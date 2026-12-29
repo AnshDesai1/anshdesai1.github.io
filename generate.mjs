@@ -43,18 +43,24 @@ function paper({ title, authors, venue, href }, index) {
         </li>`;
 }
 
-function notesBySchool({ school, courses }) {
-  const available = courses.filter(course => course.pdf);
-  if (!available.length) return '';
+function noteTitle({ title, pdf }) {
+  return pdf
+    ? `<a class="note-title" href="./notes/${encodeURIComponent(pdf)}">${escapeHtml(title)}</a>`
+    : `<span class="note-title">${escapeHtml(title)}</span>`;
+}
 
-  const entries = available.map(({ title, code, instructor, term, pdf, underConstruction }) => `
+function notesBySchool({ school, courses }) {
+  const visible = courses.filter(course => course.pdf || course.showWithoutPdf);
+  if (!visible.length) return '';
+
+  const entries = visible.map(course => `
           <li>
-            <a class="note-title" href="./notes/${encodeURIComponent(pdf)}">${escapeHtml(title)}</a>${underConstruction ? ' <em class="draft">(under construction)</em>' : ''}
-            <div class="course-details">${escapeHtml(code)} · Prof. ${escapeHtml(instructor)} · ${escapeHtml(term)}</div>
+            ${noteTitle(course)}${course.underConstruction ? ' <em class="draft">(under construction)</em>' : ''}
+            <div class="course-details">${escapeHtml(course.code)} · Prof. ${escapeHtml(course.instructor)} · ${escapeHtml(course.term)}</div>
           </li>`);
   return `<h3>${escapeHtml(school)}</h3>
         <ul class="course-notes">${entries.join('')}
-        </ul>${available.length < courses.length ? '\n          <p><em>More coming soon</em></p>' : ''}`;
+        </ul>${visible.length < courses.length ? '\n          <p><em>More coming soon</em></p>' : ''}`;
 }
 
 function layout({ title, description, active, body }) {

@@ -33,7 +33,7 @@ For a preprint, use the arXiv identifier and year for `venue` and the abstract p
 },
 ```
 
-The `pdf` field takes just the filename. Use `pdf: null` while the notes are unavailable. To share a draft, give it a PDF and set `underConstruction: true`. The UDelaware section appears automatically once one of its courses has a PDF.
+The `pdf` field takes just the filename. Use `pdf: null` to keep a course hidden. Add `showWithoutPdf: true` to display the course as plain text until the notes are ready. When you replace `null` with the filename, the title automatically becomes a link. To share a draft, give it a PDF and set `underConstruction: true`.
 
 ## Add a resource
 
