@@ -89,6 +89,7 @@ export const lectureNotes = [
         instructor: 'Promit Ghosal',
         term: 'Spring 2026',
         pdf: null,
+        showWithoutPdf: true,
       },
       {
         title: 'Seminar in Matrix Analysis',
@@ -114,7 +115,7 @@ export const lectureNotes = [
         finalPaper: 'aaa.pdf',
       },
       {
-        title: 'Graduate Analysis II',
+        title: 'Functional Analysis',
         code: 'MATH 31300',
         instructor: 'Luis Silvestre',
         term: 'Winter 2026',
@@ -142,6 +143,14 @@ export const lectureNotes = [
         term: 'Fall 2025',
         pdf: 'schrodinger.pdf',
       },
+      {
+        title: 'Group Theory',
+        code: 'MATH 25700',
+        instructor: 'Oron Propp',
+        term: 'Fall 2025',
+        pdf: null,
+        showWithoutPdf: true,
+      },
     ],
   },
   {
@@ -161,6 +170,14 @@ export const lectureNotes = [
         term: 'Spring 2025',
         pdf: 'cisc820.pdf',
         finalPresentation: 'qsvt.pdf',
+      },
+      {
+        title: 'Graph Theory',
+        code: 'MATH 315',
+        instructor: 'Novi Bong',
+        term: 'Spring 2025',
+        pdf: null,
+        showWithoutPdf: true,
       },
       {
         title: 'Fundamentals of Real Analysis',
