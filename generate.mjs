@@ -54,7 +54,7 @@ function notesBySchool({ school, courses }) {
           </li>`);
   return `<h3>${escapeHtml(school)}</h3>
         <ul class="course-notes">${entries.join('')}
-        </ul>`;
+        </ul>${available.length < courses.length ? '\n          <p><em>More coming soon</em></p>' : ''}`;
 }
 
 function layout({ title, description, active, body }) {
@@ -126,8 +126,7 @@ const writings = `
         <section aria-labelledby="lecture-notes">
           <h2 id="lecture-notes">Lecture Notes</h2>
           <p>I’ve written up lecture notes in LaTeX for several of my classes. If you spot a mistake, please let me know.</p>
-          ${lectureNotes.map(notesBySchool).join('')}
-          <p><em>More coming soon</em></p>
+          ${lectureNotes.map(notesBySchool).filter(Boolean).join('\n          ')}
         </section>
         <section aria-labelledby="blog">
           <h2 id="blog">Blog</h2>

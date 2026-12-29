@@ -130,6 +130,14 @@ export const lectureNotes = [
   },
   {
     school: 'UDelaware',
-    courses: [],
+    courses: [
+      {
+        title: 'Fundamentals of Real Analysis',
+        code: 'MATH 600',
+        instructor: 'Mark Gockenbach',
+        term: 'Fall 2024',
+        pdf: 'math600.pdf',
+      },
+    ],
   },
 ];
