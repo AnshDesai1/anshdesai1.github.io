@@ -1,6 +1,6 @@
 # Ansh Desai’s academic homepage
 
-Visit my [academic homepage](https://anshdesai1.github.io/) and [Writings page](https://anshdesai1.github.io/writings.html). GitHub Actions builds the site from `main` and publishes the contents of `dist/` to GitHub Pages.
+Visit my [academic homepage](https://anshdesai1.github.io/), [Writings](https://anshdesai1.github.io/writings.html), and [Resources](https://anshdesai1.github.io/resources.html). GitHub Actions builds the site from `main` and publishes the contents of `dist/` to GitHub Pages.
 
 ## Add a publication
 
@@ -35,6 +35,14 @@ For a preprint, use the arXiv identifier and year for `venue` and the abstract p
 
 The `pdf` field takes just the filename. Use `pdf: null` while the notes are unavailable. To share a draft, give it a PDF and set `underConstruction: true`. The UDelaware section appears automatically once one of its courses has a PDF.
 
+## Add a resource
+
+Add an entry to `resources.links` in [content.mjs](content.mjs). The order of the entries determines the order on the page. Edit `resources.intro` to change the opening paragraph.
+
+```js
+{ label: 'Resource title', href: 'https://example.org/' },
+```
+
 ## Make other changes
 
 | To change | Edit |
@@ -44,20 +52,20 @@ The `pdf` field takes just the filename. Use `pdf: null` while the notes are una
 | News | `news` in [content.mjs](content.mjs). Each entry has a `date` and a `text` string. The text can include links, and entries appear in the order listed. |
 | CV | Replace [dist/assets/cv_anshdesai.pdf](dist/assets/cv_anshdesai.pdf) with the new PDF, keeping the same filename. The CV link opens it in a new tab. |
 | Page structure | [generate.mjs](generate.mjs) |
-| Last updated | Both footers use the latest commit date for `content.mjs`, `generate.mjs`, `dist/assets/`, or `dist/notes/` in Chicago time. Local previews with uncommitted changes or without Git history use the build date. |
+| Last updated | All pages use the latest commit date for `content.mjs`, `generate.mjs`, `dist/assets/`, or `dist/notes/` in Chicago time. Local previews with uncommitted changes or without Git history use the build date. |
 | Typography, spacing, or theme colors | [dist/assets/style.css](dist/assets/style.css) |
 | Dark and light mode switch | [dist/assets/main.js](dist/assets/main.js) |
 | Prism background | [dist/assets/prism.js](dist/assets/prism.js) sets the palettes, beam angles and animation speed. It draws a still frame when the viewer prefers reduced motion. |
 
 ## Rebuild and preview locally
 
-From the repository root, run the generator with Node.js. It uses Node’s built-in libraries and writes both `dist/index.html` (the homepage) and `dist/writings.html` (Writings).
+From the repository root, run the generator with Node.js. It uses Node’s built-in libraries and writes `dist/index.html`, `dist/writings.html`, and `dist/resources.html`.
 
 ```sh
 node generate.mjs
 ```
 
-Open either HTML file in your browser. To preview over local HTTP, run the command below, then visit the [homepage](http://127.0.0.1:8000/) or [Writings](http://127.0.0.1:8000/writings.html). Press Ctrl+C when finished.
+Open any generated HTML file in your browser. To preview over local HTTP, run the command below, then visit the [homepage](http://127.0.0.1:8000/), [Writings](http://127.0.0.1:8000/writings.html), or [Resources](http://127.0.0.1:8000/resources.html). Press Ctrl+C when finished.
 
 ```sh
 python -m http.server 8000 --bind 127.0.0.1 --directory dist
@@ -65,7 +73,7 @@ python -m http.server 8000 --bind 127.0.0.1 --directory dist
 
 ## Save to GitHub
 
-After previewing, commit the editable files, any new PDFs, and both generated pages together. Run these commands on the `main` branch, changing the commit message to describe your edit.
+After previewing, commit the editable files, any new PDFs, and the generated pages together. Run these commands on the `main` branch, changing the commit message to describe your edit.
 
 ```sh
 git add content.mjs generate.mjs dist

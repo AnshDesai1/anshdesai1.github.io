@@ -1,4 +1,4 @@
-// Edit the entries below, then run `node generate.mjs` to rebuild the homepage.
+// Edit the entries below, then run `node generate.mjs` to rebuild the site.
 export const profile = {
   name: 'Ansh Desai',
   email: 'ansh@uchicago.edu',
@@ -141,3 +141,19 @@ export const lectureNotes = [
     ],
   },
 ];
+
+export const resources = {
+  intro: 'I have found many of the following resources to be helpful throughout my undergraduate career.',
+  links: [
+    { label: 'Math REU List', href: 'https://sites.google.com/view/mathreu' },
+    { label: 'LaTeX Usage Guide', href: 'https://www.read.seas.harvard.edu/~kohler/latex.html' },
+    {
+      label: 'A compilation of CS PhD SoPs',
+      href: 'https://cs-sop.notion.site/CS-PhD-Statements-of-Purpose-df39955313834889b7ac5411c37b958d',
+    },
+    {
+      label: 'Caltech’s FUTURE Ignited Resources for Graduate School Applications',
+      href: 'https://sfp.caltech.edu/graduate-recruitment/future-ignited/resources',
+    },
+  ],
+};

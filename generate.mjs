@@ -1,7 +1,7 @@
 import { spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { access, mkdir, readFile, writeFile } from 'node:fs/promises';
-import { profile, news, publications, lectureNotes } from './content.mjs';
+import { profile, news, publications, lectureNotes, resources } from './content.mjs';
 
 // Count site inputs only, so documentation edits and rebuilds keep the same date.
 const siteFiles = ['content.mjs', 'generate.mjs', 'dist/assets', 'dist/notes'];
@@ -58,7 +58,11 @@ function notesBySchool({ school, courses }) {
 }
 
 function layout({ title, description, active, body }) {
-  const nav = [['Home', 'index.html'], ['Writings', 'writings.html']].map(([label, file]) =>
+  const nav = [
+    ['Home', 'index.html'],
+    ['Writings', 'writings.html'],
+    ['Resources', 'resources.html'],
+  ].map(([label, file]) =>
     `<a href="./${file}"${label === active ? ' aria-current="page"' : ''}>${label}</a>`
   ).join('\n            ');
   return `<!doctype html>
@@ -133,6 +137,16 @@ const writings = `
           <p><em>Coming soon</em></p>
         </section>`;
 
+const resourcesPage = `
+        <div class="resources">
+          <p>${escapeHtml(resources.intro)}</p>
+          <ul>
+            ${resources.links.map(({ label, href }) =>
+              `<li><a href="${escapeHtml(href)}">${escapeHtml(label)}</a></li>`
+            ).join('\n            ')}
+          </ul>
+        </div>`;
+
 await mkdir('dist', { recursive: true });
 for (const { courses } of lectureNotes) {
   for (const { pdf } of courses) {
@@ -147,4 +161,8 @@ await writeFile('dist/writings.html', layout({
   title: 'Writings', active: 'Writings', body: writings,
   description: 'Mathematics lecture notes and writings by Ansh Desai.',
 }));
-console.log('Generated the homepage and Writings.');
+await writeFile('dist/resources.html', layout({
+  title: 'Resources', active: 'Resources', body: resourcesPage,
+  description: 'Resources for math REUs, LaTeX, and graduate school applications collected by Ansh Desai.',
+}));
+console.log('Generated Home, Writings, and Resources.');
