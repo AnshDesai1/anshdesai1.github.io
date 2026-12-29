@@ -162,7 +162,7 @@ const home = `
 const writings = `
         <section aria-labelledby="lecture-notes">
           <h2 id="lecture-notes">Lecture Notes</h2>
-          <p>I’ve written up lecture notes in LaTeX for a few of my classes. If you spot a mistake, please let me know.</p>
+          <p>Thanks to LLMs, I’ve been able to transcribe many of handwritten lecture notes in LaTeX. This is of course an imperfect process, so if you spot a mistake or issue, please let me know. Thanks to Arun Debray for the template.</p>
           ${lectureNotes.map(notesBySchool).filter(Boolean).join('\n          ')}
           <p><em>More coming soon</em></p>
         </section>
