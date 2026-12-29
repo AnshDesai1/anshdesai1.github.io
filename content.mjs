@@ -145,15 +145,25 @@ export const lectureNotes = [
 export const resources = {
   intro: 'I have found many of the following resources to be helpful throughout my undergraduate career.',
   links: [
-    { label: 'Math REU List', href: 'https://sites.google.com/view/mathreu' },
-    { label: 'LaTeX Usage Guide', href: 'https://www.read.seas.harvard.edu/~kohler/latex.html' },
     {
-      label: 'A compilation of CS PhD SoPs',
-      href: 'https://cs-sop.notion.site/CS-PhD-Statements-of-Purpose-df39955313834889b7ac5411c37b958d',
+      label: 'Math REU List',
+      href: 'https://sites.google.com/view/mathreu',
+      caption: 'A spreadsheet of summer math research programs. Make a copy to track deadlines for the ones that interest you.',
     },
     {
-      label: 'Caltech’s FUTURE Ignited Resources for Graduate School Applications',
+      label: 'LaTeX Usage Guide',
+      href: 'https://www.read.seas.harvard.edu/~kohler/latex.html',
+      caption: 'Side-by-side examples show how small changes in LaTeX affect the spacing around minus signs, ellipses, and units.',
+    },
+    {
+      label: 'CS PhD Statements of Purpose',
+      href: 'https://cs-sop.notion.site/CS-PhD-Statements-of-Purpose-df39955313834889b7ac5411c37b958d',
+      caption: 'Browse statements by subfield to see how applicants connect past projects to the questions they want to study next.',
+    },
+    {
+      label: 'Caltech’s FUTURE Ignited',
       href: 'https://sfp.caltech.edu/graduate-recruitment/future-ignited/resources',
+      caption: 'A guide to applying to graduate school, with advice on writing a statement of purpose and links to research fellowships.',
     },
   ],
 };

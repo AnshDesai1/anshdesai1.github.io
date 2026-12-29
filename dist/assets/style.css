@@ -88,8 +88,10 @@ a:hover, button:hover { color: var(--ink); }
 .profile-links li { display: inline; }
 .bio, .resources { margin-top: 23px; }
 .resources ul { margin: 18px 0 0; padding-left: 2.25ch; }
-.resources li + li { margin-top: 12px; }
+.resources li + li { margin-top: 16px; }
 .resources li::marker { color: var(--muted); }
+.resources a { font-weight: 700; }
+.resources li p { margin: 3px 0 0; color: var(--muted); font-size: 1rem; }
 p { margin: 0 0 12px; }
 section { margin-top: 28px; }
 .news li { display: grid; grid-template-columns: 9ch 1fr; gap: 10px; margin-bottom: 8px; }

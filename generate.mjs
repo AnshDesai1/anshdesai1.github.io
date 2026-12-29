@@ -141,8 +141,10 @@ const resourcesPage = `
         <div class="resources">
           <p>${escapeHtml(resources.intro)}</p>
           <ul>
-            ${resources.links.map(({ label, href }) =>
-              `<li><a href="${escapeHtml(href)}">${escapeHtml(label)}</a></li>`
+            ${resources.links.map(({ label, href, caption }) =>
+              `<li>
+              <a href="${escapeHtml(href)}">${escapeHtml(label)}</a>${caption ? `<p>${escapeHtml(caption)}</p>` : ''}
+            </li>`
             ).join('\n            ')}
           </ul>
         </div>`;

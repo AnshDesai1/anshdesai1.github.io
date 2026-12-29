@@ -37,10 +37,14 @@ The `pdf` field takes just the filename. Use `pdf: null` while the notes are una
 
 ## Add a resource
 
-Add an entry to `resources.links` in [content.mjs](content.mjs). The order of the entries determines the order on the page. Edit `resources.intro` to change the opening paragraph.
+Add an entry to `resources.links` in [content.mjs](content.mjs). Each optional `caption` appears below its link. The order of the entries determines the order on the page. Edit `resources.intro` to change the opening paragraph.
 
 ```js
-{ label: 'Resource title', href: 'https://example.org/' },
+{
+  label: 'Resource title',
+  href: 'https://example.org/',
+  caption: 'A short description of what readers will find here.',
+},
 ```
 
 ## Make other changes
