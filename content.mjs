@@ -29,32 +29,31 @@ export const publications = [
   {
     title: 'Analysis of a Nédélec Finite Element Method for Maxwell’s Equations with Second-Harmonic Generation',
     authors: 'Ansh Desai and Peter Monk',
-    venue: 'arXiv:2612.06595 (2026)',
-    href: 'https://arxiv.org/abs/2612.06595',
+    arxiv: '2612.06595',
   },
   {
     title: 'Analysis of a Conforming Finite Element Method for Second-Harmonic Generation Scattering',
     authors: 'Ansh Desai and Peter Monk',
     venue: 'Journal of Computational and Applied Mathematics 496 (2027), 118353',
-    href: 'https://doi.org/10.1016/j.cam.2026.118353',
+    paperUrl: 'https://doi.org/10.1016/j.cam.2026.118353',
+    arxiv: '2608.14300',
   },
   {
     title: 'A Jump-Modified Wasserstein Gradient Flow for Maximum Mean Discrepancy with Energy Kernels',
     authors: 'Ansh Desai, Jason Liu, Srujan Roplekar, and Matthew Rosenzweig',
-    venue: 'arXiv:2610.29007 (2026)',
-    href: 'https://arxiv.org/abs/2610.29007',
+    arxiv: '2610.29007',
   },
   {
     title: 'Born approximation guided neural networks for inverse scattering',
     authors: 'Jonathan Ma, Ansh Desai, Timo Lähivaara, and Peter Monk',
-    venue: 'arXiv:2610.32764 (2026)',
-    href: 'https://arxiv.org/abs/2610.32764',
+    arxiv: '2610.32764',
   },
   {
     title: 'A Neural Network–Enhanced Born Approximation for Inverse Scattering',
     authors: 'Ansh Desai, Jonathan Ma, Timo Lähivaara, and Peter Monk',
     venue: 'SIAM Journal on Imaging Sciences 19 (2026), 302–326',
-    href: 'https://doi.org/10.1137/25M174499X',
+    paperUrl: 'https://doi.org/10.1137/25M174499X',
+    arxiv: '2503.01596',
   },
 ];
 

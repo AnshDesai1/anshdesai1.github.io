@@ -10,12 +10,15 @@ Open [content.mjs](content.mjs) and add an entry to the `publications` array. Pu
 {
   title: 'Title of the paper',
   authors: 'Ansh Desai and Collaborator Name',
+  arxiv: 'YOUR-ARXIV-ID',
   venue: 'Journal name, volume (year), pages',
-  href: 'https://doi.org/YOUR-DOI',
+  paperUrl: 'https://doi.org/YOUR-DOI',
 },
 ```
 
-For a preprint, use the arXiv identifier and year for `venue` and the abstract page for `href`. Then rebuild and save the changes using the commands below.
+For a preprint, enter just the title, authors, and your paper’s arXiv identifier in `arxiv`. The site displays the identifier and links **paper** to the PDF and **arxiv** to the abstract.
+
+For a published paper, add the journal citation in `venue` and the publisher’s URL in `paperUrl`. Keep `arxiv` for the abstract link, or omit it if there is no arXiv version. Then rebuild and save the changes using the commands below.
 
 ## Add lecture notes to Writings
 

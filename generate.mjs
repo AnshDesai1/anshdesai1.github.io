@@ -32,13 +32,24 @@ function profileLink({ label, href }) {
   return `<li><a href="${escapeHtml(href)}"${pdf}>${escapeHtml(label)}</a></li>`;
 }
 
-function paper({ title, authors, venue, href }, index) {
+function paper({ title, authors, venue, paperUrl, arxiv }, index) {
+  const name = escapeHtml(title);
   const byline = escapeHtml(authors).replaceAll('Ansh Desai', '<strong>Ansh Desai</strong>');
+  const links = [];
+  if (paperUrl || arxiv) {
+    const href = paperUrl || `https://arxiv.org/pdf/${arxiv}`;
+    links.push(`<a href="${escapeHtml(href)}" aria-label="paper — ${name}">paper</a>`);
+  }
+  if (arxiv) {
+    links.push(`<a href="https://arxiv.org/abs/${escapeHtml(arxiv)}" aria-label="arxiv — ${name}">arxiv</a>`);
+  }
   return `<li>
           <span class="number" aria-hidden="true">[${index + 1}]</span>
-          <div><a class="paper-title" href="${escapeHtml(href)}">${escapeHtml(title)}</a>
+          <div>
+            <div class="paper-title">${name}</div>
             <div class="authors">${byline}</div>
-            <div class="venue">${escapeHtml(venue)}</div>
+            <div class="venue">${escapeHtml(venue || `arXiv:${arxiv}`)}</div>
+            <div class="paper-links">${links.join(' / ')}</div>
           </div>
         </li>`;
 }
