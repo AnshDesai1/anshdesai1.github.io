@@ -153,7 +153,7 @@ const home = `
           <h2 id="teaching">Teaching</h2>
           <ul class="teaching" role="list">
             ${teaching.map(({ course, role, dates }) => `<li>
-              <span><strong>${escapeHtml(course)}</strong> <span class="teaching-role">· ${escapeHtml(role)}</span></span>
+              <span><strong>${escapeHtml(course).replaceAll('R^n', 'R<sup>n</sup>')}</strong> <span class="teaching-role">· ${escapeHtml(role)}</span></span>
               <span class="teaching-dates">${escapeHtml(dates)}</span>
             </li>`).join('\n            ')}
           </ul>
