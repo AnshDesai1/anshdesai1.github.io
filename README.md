@@ -16,7 +16,7 @@ Open [content.mjs](content.mjs) and add an entry to the `publications` array. Pu
 },
 ```
 
-For a preprint, enter just the title, authors, and your paper’s arXiv identifier in `arxiv`. The site displays the identifier and links **paper** to the PDF and **arxiv** to the abstract.
+For a preprint, enter just the title, authors, and your paper’s arXiv identifier in `arxiv`. The site displays the identifier and a single **arxiv** link to the abstract. The **paper** link appears only when you supply a `paperUrl`.
 
 For a published paper, add the journal citation in `venue` and the publisher’s URL in `paperUrl`. Keep `arxiv` for the abstract link, or omit it if there is no arXiv version. Then rebuild and save the changes using the commands below.
 

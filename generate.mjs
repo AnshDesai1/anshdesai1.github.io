@@ -36,9 +36,8 @@ function paper({ title, authors, venue, paperUrl, arxiv }, index) {
   const name = escapeHtml(title);
   const byline = escapeHtml(authors).replaceAll('Ansh Desai', '<strong>Ansh Desai</strong>');
   const links = [];
-  if (paperUrl || arxiv) {
-    const href = paperUrl || `https://arxiv.org/pdf/${arxiv}`;
-    links.push(`<a href="${escapeHtml(href)}" aria-label="paper — ${name}">paper</a>`);
+  if (paperUrl) {
+    links.push(`<a href="${escapeHtml(paperUrl)}" aria-label="paper — ${name}">paper</a>`);
   }
   if (arxiv) {
     links.push(`<a href="https://arxiv.org/abs/${escapeHtml(arxiv)}" aria-label="arxiv — ${name}">arxiv</a>`);
