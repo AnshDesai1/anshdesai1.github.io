@@ -88,8 +88,7 @@ export const lectureNotes = [
         code: 'STAT 40960',
         instructor: 'Lek-Heng Lim',
         term: 'Spring 2026',
-        pdf: null,
-        showWithoutPdf: true,
+        pdf: 'stat40960.pdf',
       },
       {
         title: 'Fast Algorithms',
