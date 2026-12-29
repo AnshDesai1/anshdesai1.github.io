@@ -103,8 +103,7 @@ export const lectureNotes = [
         code: 'CAAM 31110',
         instructor: 'Tristan Goodwill',
         term: 'Winter 2026',
-        pdf: null,
-        showWithoutPdf: true,
+        pdf: 'caam31110.pdf',
       },
       {
         title: 'Graduate Analysis II',
