@@ -164,7 +164,6 @@ const writings = `
           <h2 id="lecture-notes">Lecture Notes</h2>
           <p>Thanks to LLMs, I’ve been able to transcribe many of handwritten lecture notes in LaTeX. This is of course an imperfect process, so if you spot a mistake or issue, please let me know. Thanks to Arun Debray for the template.</p>
           ${lectureNotes.map(notesBySchool).filter(Boolean).join('\n          ')}
-          <p><em>More coming soon</em></p>
         </section>
         <section aria-labelledby="blog">
           <h2 id="blog">Blog</h2>
