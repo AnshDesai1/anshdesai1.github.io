@@ -53,19 +53,28 @@ function paper({ title, authors, venue, paperUrl, arxiv }, index) {
         </li>`;
 }
 
-function notesLink({ title, pdf }) {
-  if (!pdf) return '';
-  return ` <span class="notes-link">· <a href="./notes/${encodeURIComponent(pdf)}" aria-label="Notes for ${escapeHtml(title)} (PDF)">Notes</a></span>`;
+function courseFiles({ pdf, finalPaper, finalPresentation }) {
+  return [
+    { label: 'Notes', file: pdf },
+    { label: 'Final Paper', file: finalPaper },
+    { label: 'Final Presentation', file: finalPresentation },
+  ].filter(({ file }) => file);
+}
+
+function courseLinks(course) {
+  return courseFiles(course).map(({ label, file }) =>
+    ` <span class="notes-link">· <a href="./notes/${encodeURIComponent(file)}" aria-label="${label} for ${escapeHtml(course.title)} (PDF)">${label}</a></span>`
+  ).join('');
 }
 
 function notesBySchool({ school, courses }) {
-  const visible = courses.filter(course => course.pdf || course.showWithoutPdf);
+  const visible = courses.filter(course => course.showWithoutPdf || courseFiles(course).length);
   if (!visible.length) return '';
 
   const entries = visible.map(course => `
           <li>
             <span class="note-title">${escapeHtml(course.title)}</span>${course.underConstruction ? ' <em class="draft">(under construction)</em>' : ''}
-            <div class="course-details">${escapeHtml(course.code)} · Prof. ${escapeHtml(course.instructor)} · ${escapeHtml(course.term)}${notesLink(course)}</div>
+            <div class="course-details">${escapeHtml(course.code)} · Prof. ${escapeHtml(course.instructor)} · ${escapeHtml(course.term)}${courseLinks(course)}</div>
           </li>`);
   return `<h3>${escapeHtml(school)}</h3>
         <ul class="course-notes">${entries.join('')}
@@ -167,8 +176,8 @@ const resourcesPage = `
 
 await mkdir('dist', { recursive: true });
 for (const { courses } of lectureNotes) {
-  for (const { pdf } of courses) {
-    if (pdf) await access(`dist/notes/${pdf}`);
+  for (const { file } of courses.flatMap(courseFiles)) {
+    await access(`dist/notes/${file}`);
   }
 }
 await writeFile('dist/index.html', layout({

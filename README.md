@@ -36,7 +36,9 @@ For a published paper, add the journal citation in `venue` and the publisher’s
 },
 ```
 
-The `pdf` field takes just the filename. Use `pdf: null` to keep a course hidden. Add `showWithoutPdf: true` to display the course as plain text until the notes are ready. When you replace `null` with the filename, the site adds a **· Notes** link after the term. To share a draft, give it a PDF and set `underConstruction: true`.
+The `pdf` field takes just the filename. To share a draft, give it a PDF and set `underConstruction: true`. Courses with no files stay hidden unless you set `showWithoutPdf: true`.
+
+To add a final project, copy the PDF into `dist/notes/` and add `finalPaper: 'report.pdf'` or `finalPresentation: 'slides.pdf'` to the course, using your filename. Rebuild the site to show **· Final Paper** or **· Final Presentation** after **Notes**.
 
 ## Add a resource
 

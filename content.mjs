@@ -89,6 +89,7 @@ export const lectureNotes = [
         instructor: 'Lek-Heng Lim',
         term: 'Spring 2026',
         pdf: 'stat40960.pdf',
+        finalPaper: 'det.pdf',
       },
       {
         title: 'Fast Algorithms',
@@ -103,6 +104,7 @@ export const lectureNotes = [
         instructor: 'Tristan Goodwill',
         term: 'Winter 2026',
         pdf: 'caam31110.pdf',
+        finalPaper: 'aaa.pdf',
       },
       {
         title: 'Graduate Analysis II',
@@ -158,6 +160,7 @@ export const lectureNotes = [
         instructor: 'Ilya Safro',
         term: 'Spring 2025',
         pdf: 'cisc820.pdf',
+        finalPresentation: 'qsvt.pdf',
       },
     ],
   },
