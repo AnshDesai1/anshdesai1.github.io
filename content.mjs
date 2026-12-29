@@ -146,8 +146,7 @@ export const lectureNotes = [
         code: 'MATH 612',
         instructor: 'Mark Gockenbach',
         term: 'Spring 2024',
-        pdf: null,
-        showWithoutPdf: true,
+        pdf: 'math612.pdf',
       },
       {
         title: 'Mathematical Data Science',
