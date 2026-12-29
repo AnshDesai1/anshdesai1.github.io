@@ -88,7 +88,7 @@ export const lectureNotes = [
         code: 'STAT 41561',
         instructor: 'Promit Ghosal',
         term: 'Spring 2026',
-        pdf: null,
+        pdf: 'stat41561.pdf',
         finalPresentation: 'stat41561-presentation.pdf',
       },
       {
