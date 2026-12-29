@@ -176,6 +176,14 @@ export const lectureNotes = [
         term: 'Spring 2024',
         pdf: 'math612.pdf',
       },
+      {
+        title: 'Optimization for Machine Learning',
+        code: 'MATH 829',
+        instructor: 'Peter Monk',
+        term: 'Spring 2024',
+        pdf: 'math829.pdf',
+        finalPresentation: 'math829-presentation.pdf',
+      },
     ],
   },
 ];
