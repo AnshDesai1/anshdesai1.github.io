@@ -89,7 +89,7 @@ export const lectureNotes = [
         instructor: 'Promit Ghosal',
         term: 'Spring 2026',
         pdf: null,
-        showWithoutPdf: true,
+        finalPresentation: 'stat41561-presentation.pdf',
       },
       {
         title: 'Seminar in Matrix Analysis',
