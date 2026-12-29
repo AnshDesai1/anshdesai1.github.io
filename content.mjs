@@ -137,7 +137,7 @@ export const lectureNotes = [
       },
       {
         title: 'Linear and Semilinear Schrödinger Evolutions',
-        code: 'MATH 37906',
+        code: 'MATH 37904',
         instructor: 'Carlos Kenig',
         term: 'Fall 2025',
         pdf: 'schrodinger.pdf',
