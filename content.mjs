@@ -58,11 +58,11 @@ export const publications = [
 ];
 
 export const teaching = [
-  { course: 'Analysis in R^n II', role: 'Teaching Assistant', dates: 'January 2026 – Current' },
-  { course: 'Analysis in R^n I', role: 'Teaching Assistant', dates: 'September 2026 – December 2026' },
+  { course: 'Analysis in Rn II', role: 'Teaching Assistant', dates: 'January 2026 – Current' },
+  { course: 'Analysis in Rn I', role: 'Teaching Assistant', dates: 'September 2026 – December 2026' },
   { course: 'UChicago DRP PDE Reading Group', role: 'Mentor', dates: 'January 2026 – March 2026' },
-  { course: 'Honors Analysis in R^n II', role: 'Grader', dates: 'January 2026 – March 2026' },
-  { course: 'Analysis in R^n II', role: 'Grader', dates: 'September 2025 – December 2025' },
+  { course: 'Honors Analysis in Rn II', role: 'Grader', dates: 'January 2026 – March 2026' },
+  { course: 'Analysis in Rn II', role: 'Grader', dates: 'September 2025 – December 2025' },
 ];
 
 export const lectureNotes = [
